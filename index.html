@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Costos Ecuestres</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bellefair&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=84">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Login Screen Overlay -->
+    <div id="login-screen"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: #111; z-index: 50000; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s;">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h1
+                style="color: #D4AF37; font-family: 'Cinzel', serif; font-size: 2.5rem; margin: 0; letter-spacing: 2px;">
+                NIVAS LEGADO EQUINO</h1>
+            <p style="color: #888; margin-top: 10px; font-style: italic;">Acceso Exclusivo</p>
+        </div>
+
+        <div
+            style="background: #1e1e1e; padding: 40px; border-radius: 12px; border: 1px solid #444; width: 90%; max-width: 350px; box-shadow: 0 10px 40px rgba(0,0,0,0.8);">
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label style="color: #D4AF37; margin-bottom: 5px; display: block;">Usuario</label>
+                <input type="text" id="login-user" placeholder="Ingrese usuario"
+                    style="width: 100%; padding: 12px; background: #333; border: 1px solid #555; color: white; border-radius: 6px;">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 30px;">
+                <label style="color: #D4AF37; margin-bottom: 5px; display: block;">Contraseña</label>
+                <input type="password" id="login-pass" placeholder="••••••••"
+                    style="width: 100%; padding: 12px; background: #333; border: 1px solid #555; color: white; border-radius: 6px;">
+            </div>
+
+            <button onclick="attemptLogin()"
+                style="width: 100%; padding: 15px; background: linear-gradient(135deg, #D4AF37 0%, #AA8A2E 100%); border: none; font-weight: bold; color: #111; border-radius: 6px; cursor: pointer; font-size: 1.1rem; transition: transform 0.2s;">
+                INGRESAR
+            </button>
+
+            <p id="login-error"
+                style="color: #ff5252; text-align: center; margin-top: 15px; font-size: 0.9rem; min-height: 20px;"></p>
+        </div>
+    </div>
+
+
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Excelencia en Cuidado Equino</h1>
+            <p>Planifique el futuro de sus caballos con transparencia y precisión.</p>
+        </div>
+    </header>
+
+    <main class="calculator-section">
+        <div class="container">
+            <div class="calculator-card">
+                <h2 id="dynamic-header-title">PLANIFICADOR DE PRESUPUESTO</h2>
+
+                <div class="tabs"
+                    style="display: flex; flex-wrap: nowrap; gap: 5px; justify-content: center; margin-bottom: 25px; overflow-x: auto; white-space: nowrap;">
+                    <button class="tab-button active" data-tab="inicio"
+                        onclick="switchTabInline('inicio')">INICIO</button>
+                    <button class="tab-button" data-tab="planes" onclick="switchTabInline('planes')">SERVICIO INTEGRAL
+                        EQUINO</button>
+                    <button class="tab-button" data-tab="insumos" onclick="switchTabInline('insumos')">MODELO
+                        OPERATIVO</button>
+                    <button class="tab-button" data-tab="clientes"
+                        onclick="switchTabInline('clientes')">CLIENTES</button>
+                    <button class="tab-button" data-tab="contacto"
+                        onclick="switchTabInline('contacto')">CONTACTANOS</button>
+                </div>
+
+                <!-- Tab 0: INICIO -->
+                <div id="tab-inicio" class="tab-content active" style="text-align: center; padding: 20px;">
+                    <div class="brand-hero">
+                        <div class="brand-hero-content">
+                            <h2>NIVAS LEGADO EQUINO</h2>
+                            <p>PASIÓN, TRADICIÓN Y EXCELENCIA</p>
+                        </div>
+                    </div>
+
+                    <h3 style="color: #FFF;">Bienvenido a su Herramienta de Gestión
+                    </h3>
+                    <p style="color: #FFF; margin-bottom: 30px;">Esta aplicación está diseñada para optimizar cada
+                        aspecto de su operación equina.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-card" onclick="switchTabInline('planes')">
+                            <div class="icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor" style="width: 48px; height: 48px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                                </svg>
+                            </div>
+                            <h4>SERVICIO INTEGRAL</h4>
+                            <p>Cotice planes completos y servicios personalizados para sus ejemplares.</p>
+                        </div>
+
+                        <div class="feature-card" onclick="switchTabInline('planes')">
+                            <div class="icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor" style="width: 48px; height: 48px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605" />
+                                </svg>
+                            </div>
+                            <h4>MODELO OPERATIVO</h4>
+                            <p>Controle costos de insumos, consumos diarios y rentabilidad.</p>
+                        </div>
+
+                        <div class="feature-card" onclick="openCriaderoModal()">
+                            <div class="icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor" style="width: 48px; height: 48px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <h4 style="margin-bottom: 5px;">CONOCE NUESTRA GENETICA</h4>
+                            <h5
+                                style="margin-top: 0; color: #bfa57d; font-size: 0.9em; letter-spacing: 2px; margin-bottom: 10px;">
+                                EQUINO</h5>
+                            <p>Gestión profesional de inventario y trazabilidad genética.</p>
+                        </div>
+
+                        <div class="feature-card" onclick="switchTabInline('contacto')">
+                            <div class="icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor" style="width: 48px; height: 48px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                </svg>
+                            </div>
+                            <h4>CONTACTANOS</h4>
+                            <p>Estamos aquí para asesorarte en el mejor plan para tus ejemplares.</p>
+                        </div>
+                    </div>
+
+                    <button class="action-btn primary-btn" style="margin-top: 30px;"
+                        onclick="switchTabInline('planes')">Comenzar Cotización</button>
+
+
+                </div>
+
+                <!-- Tab 1: Planes y Servicios (Renamed to Servicio Integral Equino) -->
+                <div id="tab-planes" class="tab-content">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div>
+                            <p class="subtitle" style="margin-bottom:0;">Seleccione un paquete y la cantidad de caballos
+                                para estimar su inversión mensual.</p>
+                        </div>
+                        <button onclick="switchTabInline('inicio')"
+                            style="background: #333; color: white; border: 1px solid #555; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.9em; display:flex; align-items:center; gap:5px;">
+                            <span>➜</span> Volver al Inicio
+                        </button>
+                    </div>
+
+                    <!-- Package Controls -->
+                    <div class="package-section">
+                        <h3>1. Seleccione su Plan</h3>
+
+                        <div class="category-group">
+                            <h4 class="category-title">Caballos en Pesebrera</h4>
+                            <div class="plans-grid">
+                                <label class="plan-card">
+                                    <input type="radio" name="plan" id="plan-pesebrera-basic" value="pesebrera_basic"
+                                        checked onclick="updateFeaturesList()">
+                                    <div class="plan-content">
+                                        <span class="plan-name">BASICO P</span>
+                                        <span class="plan-price">$1.100.000</span>
+                                    </div>
+                                </label>
+
+                                <label class="plan-card">
+                                    <input type="radio" name="plan" id="plan-pesebrera-premium"
+                                        value="pesebrera_premium" onclick="updateFeaturesList()">
+                                    <div class="plan-content">
+                                        <span class="plan-name">PREMIUM P</span>
+                                        <span class="plan-price">$1.570.000</span>
+                                    </div>
+                                </label>
+
+                                <label class="plan-card">
+                                    <input type="radio" name="plan" id="plan-pesebrera-doma" value="pesebrera_doma"
+                                        onclick="updateFeaturesList()">
+                                    <div class="plan-content">
+                                        <span class="plan-name">PREMIUM DOMA</span>
+                                        <span class="plan-price">$1.385.000</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="category-group">
+                            <h4 class="category-title">Caballos en Libertad</h4>
+                            <div class="plans-grid">
+                                <label class="plan-card">
+                                    <input type="radio" name="plan" id="plan-libertad-basic" value="libertad_basic"
+                                        onclick="updateFeaturesList()">
+                                    <div class="plan-content">
+                                        <span class="plan-name">BASICO L</span>
+                                        <span class="plan-price">$530.000</span>
+                                    </div>
+                                </label>
+
+                                <label class="plan-card">
+                                    <input type="radio" name="plan" id="plan-libertad-premium" value="libertad_premium"
+                                        onclick="updateFeaturesList()">
+                                    <div class="plan-content">
+                                        <span class="plan-name">PREMIUM L</span>
+                                        <span class="plan-price">$575.000</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Extra Services -->
+                    <!-- Package Description Container (Moved Here) -->
+                    <div id="package-description-box" class="includes-box"
+                        style="margin: 15px 0; padding: 20px; background: #434540; border: 1px solid #555; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                        <h4 style="margin-top: 0; color: #D4AF37;"><i class="fa-solid fa-check-circle elegant-icon"></i>
+                            El Paquete Incluye:</h4>
+                        <ul id="features-list" style="padding-left: 20px; margin-bottom: 0;">
+                            <!-- Features will be injected here -->
+                        </ul>
+                    </div>
+
+                    <div class="package-section">
+                        <h3>2. Servicios Extra (Opcional)</h3>
+                        <div class="extras-grid">
+                            <label class="extra-card">
+                                <input type="checkbox" name="extra" value="entrenamiento">
+                                <div class="extra-content">
+                                    <span class="extra-name">Entrenamiento</span>
+                                    <span class="extra-price">+$350.000</span>
+                                </div>
+                            </label>
+
+                            <label class="extra-card">
+                                <input type="checkbox" name="extra" value="herrada">
+                                <div class="extra-content">
+                                    <span class="extra-name">Herrada</span>
+                                    <span class="extra-price">+$150.000</span>
+                                </div>
+                            </label>
+
+                            <label class="extra-card">
+                                <input type="checkbox" name="extra" value="plomada">
+                                <div class="extra-content">
+                                    <span class="extra-name">Plomada</span>
+                                    <span class="extra-price">+$80.000</span>
+                                </div>
+                            </label>
+
+                            <label class="extra-card">
+                                <input type="checkbox" name="extra" value="doma">
+                                <div class="extra-content">
+                                    <span class="extra-name">Doma</span>
+                                    <span class="extra-price">+$285.000</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <h3>3. Cantidad de Caballos</h3>
+                        <div class="slider-container">
+                            <input type="number" id="horse-qty-input" min="1" max="50" value="1" class="qty-input">
+                            <button id="add-to-quote-btn" class="action-btn primary-btn">➕ Agregar a Cotización</button>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Cart / Quote Summary -->
+                    <div class="quote-summary-section">
+                        <h3>Resumen de Cotización</h3>
+                        <div class="cart-container">
+                            <table class="cart-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cant.</th>
+                                        <th>Descripción</th>
+                                        <th>Subtotal</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cart-items">
+                                    <!-- Items added via JS -->
+                                    <tr class="empty-cart-msg">
+                                        <td colspan="4">No hay ítems en la cotización.</td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr class="grand-total-row">
+                                        <td colspan="2">Total Mensual Estimado</td>
+                                        <td colspan="2" id="cart-grand-total">$0</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="cost-breakdown hidden" style="display:none;">
+                        <!-- Legacy breakdown hidden -->
+                    </div>
+
+                    <!-- Client Data & Actions Section (Moved Here) -->
+                    <div class="client-section">
+                        <h3>Datos del Cliente</h3>
+                        <div class="client-form">
+                            <input type="text" id="client-name" placeholder="Nombre Completo" list="client-suggestions">
+                            <datalist id="client-suggestions"></datalist>
+
+                            <select id="client-type" style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                                <option value="natural">Persona Natural</option>
+                                <option value="criadero">Criadero</option>
+                            </select>
+
+                            <input type="text" id="client-criadero" placeholder="Nombre del Criadero (Opcional)">
+                            <input type="tel" id="client-phone" placeholder="Teléfono / WhatsApp">
+                            <input type="email" id="client-email" placeholder="Correo Electrónico">
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="action-btn pdf-btn" id="btn-pdf"><i class="fa-solid fa-file-pdf"></i>
+                                Descargar Cotización</button>
+                            <button class="action-btn whatsapp-btn" id="btn-whatsapp"><i
+                                    class="fa-brands fa-whatsapp"></i> Enviar WhatsApp</button>
+                            <button class="action-btn email-btn" id="btn-email"><i class="fa-solid fa-envelope"></i>
+                                Enviar Correo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Costos de Insumos (Advanced) -->
+                <div id="tab-insumos" class="tab-content">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div>
+                            <h2 style="margin-bottom: 5px;">Modelo Operativo</h2>
+                            <p class="subtitle" style="margin:0;">Gestión de costos directos y gastos fijos.</p>
+                        </div>
+                        <button onclick="switchTabInline('inicio')"
+                            style="background: #333; color: white; border: 1px solid #555; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.9em; display:flex; align-items:center; gap:5px;">
+                            <span>➜</span> Volver al Inicio
+                        </button>
+                    </div>
+
+                    <!-- Sub-Navigation -->
+                    <div
+                        style="display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid #444; padding-bottom: 10px;">
+                        <button id="btn-subtab-insumos" onclick="switchSubTab('insumos')" class="subtab-btn active"
+                            style="background: #D4AF37; color: #111; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer;">
+                            Insumos y Variables
+                        </button>
+                        <button id="btn-subtab-admin" onclick="switchSubTab('admin')" class="subtab-btn"
+                            style="background: transparent; color: #aaa; border: 1px solid #555; padding: 8px 16px; border-radius: 20px; cursor: pointer;">
+                            Gastos Administrativos
+                        </button>
+                    </div>
+
+                    <!-- SUBTAB 1: INSUMOS (Existing Calculator) -->
+                    <div id="subtab-insumos-content">
+                        <p class="subtitle">Calculadora detallada de consumo y costos por ejemplar.</p>
+
+                        <div class="split-view">
+                            <!-- Left Column: Pesebrera -->
+                            <div class="management-column">
+                                <div class="column-header">
+                                    <h3><i class="fa-solid fa-warehouse elegant-icon"></i> Caballos en Pesebrera</h3>
+                                    <div class="horse-count-control">
+                                        <label>Cantidad:</label>
+                                        <input type="number" id="p-count" value="1" min="0">
+                                    </div>
+                                </div>
+
+                                <div class="insumos-grid dense">
+                                    <!-- Concentrado Pesebrera -->
+                                    <div class="insumo-card">
+                                        <h4>Concentrado</h4>
+                                        <div class="form-group">
+                                            <label>Peso Bulto (kg):</label>
+                                            <input type="number" id="p-conc-peso" value="40">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Precio Bulto ($):</label>
+                                            <input type="number" id="p-conc-precio" value="95000">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Consumo Diario (kg):</label>
+                                            <input type="number" id="p-conc-consumo" value="2">
+                                        </div>
+                                        <div class="result-box">
+                                            <p>Subtotal: <span id="p-conc-costo">$0</span></p>
+                                            <small>Equivale a <span id="p-conc-qty">0</span> bultos/mes</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Sal Pesebrera -->
+                                    <div class="insumo-card">
+                                        <h4>Sal Mineralizada</h4>
+                                        <div class="form-group">
+                                            <label>Peso Bloque (kg):</label>
+                                            <input type="number" id="p-sal-peso" value="20">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Precio Bulto o Bloque ($):</label>
+                                            <input type="number" id="p-sal-precio" value="25000">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Consumo Diario (g):</label>
+                                            <input type="number" id="p-sal-consumo" value="50"
+                                                oninput="calculateAdvancedInsumos()">
+                                        </div>
+                                        <div class="result-box">
+                                            <p>Subtotal: <span id="p-sal-costo">$0</span></p>
+                                            <small>Equivale a <span id="p-sal-qty">0</span> bloques/mes</small>
+                                            <div style="margin-top: 5px; font-size: 0.9em; color: #D4AF37;">
+                                                Total Mes: <span id="p-sal-mensual-display">0</span> g
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Heno Pesebrera -->
+                                    <div class="insumo-card">
+                                        <h4>Heno</h4>
+                                        <div class="form-group">
+                                            <label>Pacas Diarias:</label>
+                                            <input type="number" id="p-heno-consumo" value="0.25" step="0.25">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Precio Paca ($):</label>
+                                            <input type="number" id="p-heno-precio" value="18000">
+                                        </div>
+                                        <div class="result-box">
+                                            <p>Subtotal: <span id="p-heno-costo">$0</span></p>
+                                            <small>Total <span id="p-heno-qty">0</span> pacas/mes</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Agua Pesebrera -->
+                                    <div class="insumo-card">
+                                        <h4>Agua</h4>
+                                        <div class="form-group">
+                                            <label>Consumo Diario (L):</label>
+                                            <input type="number" id="p-agua-consumo" value="40">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Costo Litro ($):</label>
+                                            <input type="number" id="p-agua-precio" value="5">
+                                        </div>
+                                        <div class="result-box">
+                                            <p>Subtotal: <span id="p-agua-costo">$0</span></p>
+                                            <small>Total <span id="p-agua-qty">0</span> L/mes</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Viruta Pesebrera -->
+                                    <div class="insumo-card">
+                                        <h4>Viruta</h4>
+                                        <div class="form-group">
+                                            <label>Bultos/Mes:</label>
+                                            <input type="number" id="p-viruta-consumo" value="4">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Precio Bulto ($):</label>
+                                            <input type="number" id="p-viruta-precio" value="12000">
+                                        </div>
+                                        <div class="result-box">
+                                            <p>Subtotal: <span id="p-viruta-costo">$0</span></p>
+                                            <small>Total <span id="p-viruta-qty">0</span> bultos/mes</small>
+                                        </div>
+                                    </div>
+                                    <div class="column-total">
+                                        <h4>Total Pesebrera: <span id="total-pesebrera">$0</span></h4>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Libertad -->
+                            <div class="management-column">
+                                <div class="column-header">
+                                    <h3><i class="fa-solid fa-leaf elegant-icon"></i> Caballos en Libertad</h3>
+                                    <div class="horse-count-control">
+                                        <label>Cantidad:</label>
+                                        <input type="number" id="l-count" value="1" min="0">
+                                    </div>
+                                </div>
+
+                                <div class="insumos-grid dense">
+                                    <!-- Concentrado Libertad -->
+                                    <div class="insumo-card">
+                                        <h4>Concentrado</h4>
+                                        <div class="form-group">
+                                            <label>Peso Bulto (kg):</label>
+                                            <input type="number" id="l-conc-peso" value="40">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Precio Bulto ($):</label>
+                                            <input type="number" id="l-conc-precio" value="95000">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Consumo Diario (kg):</label>
+                                            <input type="number" id="l-conc-consumo" value="2">
+                                        </div>
+                                        <div class="result-box">
+                                            <p>Subtotal: <span id="l-conc-costo">$0</span></p>
+                                            <small>Equivale a <span id="l-conc-qty">0</span> bultos/mes</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Sal Libertad -->
+                                    <div class="insumo-card">
+                                        <h4>Sal Mineralizada</h4>
+                                        <div class="form-group">
+                                            <label>Peso Bloque (kg):</label>
+                                            <input type="number" id="l-sal-peso" value="20">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Precio Bulto o Bloque ($):</label>
+                                            <input type="number" id="l-sal-precio" value="25000">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Consumo Diario (g):</label>
+                                            <input type="number" id="l-sal-consumo" value="50"
+                                                oninput="calculateAdvancedInsumos()">
+                                        </div>
+                                        <div class="result-box">
+                                            <p>Subtotal: <span id="l-sal-costo">$0</span></p>
+                                            <small>Equivale a <span id="l-sal-qty">0</span> bloques/mes</small>
+                                            <div style="margin-top: 5px; font-size: 0.9em; color: #D4AF37;">
+                                                Total Mes: <span id="l-sal-mensual-display">0</span> g
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Agua Libertad -->
+                                    <div class="insumo-card">
+                                        <h4>Agua</h4>
+                                        <div class="form-group">
+                                            <label>Consumo Diario (L):</label>
+                                            <input type="number" id="l-agua-consumo" value="40">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Costo Litro ($):</label>
+                                            <input type="number" id="l-agua-precio" value="5">
+                                        </div>
+                                        <div class="result-box">
+                                            <p>Subtotal: <span id="l-agua-costo">$0</span></p>
+                                            <small>Total <span id="l-agua-qty">0</span> L/mes</small>
+                                        </div>
+                                    </div>
+                                    <div class="column-total">
+                                        <h4>Total Libertad: <span id="total-libertad">$0</span></h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="total-insumos-section sticky-footer">
+                            <h3>GRAN TOTAL INSUMOS MENSUAL: <span id="gran-total-insumos">$0</span></h3>
+                            <p style="font-size: 0.8em; color: #aaa; margin-top: 5px;">(Sin incluir gastos
+                                administrativos)</p>
+                        </div>
+                    </div> <!-- End of Subtab Insumos -->
+
+                    <!-- SUBTAB 2: ADMINISTRATIVOS (New) -->
+                    <div id="subtab-admin-content" style="display: none;">
+                        <p class="subtitle">Control de gastos fijos y generales del criadero.</p>
+
+                        <div class="admin-expenses-grid"
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+
+                            <!-- Insumos Summary (Sync) -->
+                            <div class="insumo-card" style="border: 1px solid #D4AF37;">
+                                <h4><i class="fa-solid fa-horse-head elegant-icon"></i> Total Insumos y Variables</h4>
+                                <p style="font-size: 0.8em; color: #aaa; margin-bottom: 10px;">Calculado en la pestaña
+                                    anterior</p>
+                                <div class="form-group">
+                                    <label>Total Insumos:</label>
+                                    <input type="text" id="adm-total-insumos-display" value="$0" readonly
+                                        style="background: #111; color: #D4AF37; font-weight: bold; border: 1px solid #333;">
+                                </div>
+                            </div>
+
+                            <!-- Propiedad -->
+                            <div class="insumo-card">
+                                <h4><i class="fa-solid fa-building elegant-icon"></i> Propiedad e Infraestructura</h4>
+                                <div class="form-group"><label>Arriendo del Predio:</label><input type="number"
+                                        id="adm-arriendo" placeholder="$0" onchange="calculateAdminExpenses()"></div>
+                                <div class="form-group"><label>Impuesto Predial (Mensual):</label><input type="number"
+                                        id="adm-impuestos" placeholder="$0" onchange="calculateAdminExpenses()"></div>
+                                <div class="form-group"><label>Mantenimiento General:</label><input type="number"
+                                        id="adm-mantenimiento" placeholder="$0" onchange="calculateAdminExpenses()">
+                                </div>
+                            </div>
+
+                            <!-- Servicios Públicos -->
+                            <div class="insumo-card">
+                                <h4><i class="fa-solid fa-bolt elegant-icon"></i> Servicios Públicos</h4>
+                                <div class="form-group"><label>Energía Eléctrica:</label><input type="number"
+                                        id="adm-luz" placeholder="$0" onchange="calculateAdminExpenses()"></div>
+                                <div class="form-group"><label>Acueducto / Agua:</label><input type="number"
+                                        id="adm-agua" placeholder="$0" onchange="calculateAdminExpenses()"></div>
+                                <div class="form-group"><label>Gas:</label><input type="number" id="adm-gas"
+                                        placeholder="$0" onchange="calculateAdminExpenses()"></div>
+                                <div class="form-group"><label>Internet / TV:</label><input type="number"
+                                        id="adm-internet" placeholder="$0" onchange="calculateAdminExpenses()"></div>
+                            </div>
+
+                            <!-- Comunicaciones -->
+                            <div class="insumo-card">
+                                <h4><i class="fa-solid fa-mobile-screen elegant-icon"></i> Comunicaciones</h4>
+                                <div class="form-group"><label>Planes Celulares:</label><input type="number"
+                                        id="adm-celular" placeholder="$0" onchange="calculateAdminExpenses()"></div>
+                                <div class="form-group"><label>Publicidad / Marketing:</label><input type="number"
+                                        id="adm-publicidad" placeholder="$0" onchange="calculateAdminExpenses()"></div>
+                            </div>
+
+                            <!-- Nómina General -->
+                            <div class="insumo-card">
+                                <h4><i class="fa-solid fa-users elegant-icon"></i> Nómina Administrativa</h4>
+                                <div class="form-group"><label>Administrador:</label><input type="number"
+                                        id="adm-admin-salary" placeholder="$0" onchange="calculateAdminExpenses()">
+                                </div>
+                                <div class="form-group"><label>Vigilancia / Seguridad:</label><input type="number"
+                                        id="adm-security-salary" placeholder="$0" onchange="calculateAdminExpenses()">
+                                </div>
+                                <div class="form-group"><label>Servicios Varios (Aseo/Cocina):</label><input
+                                        type="number" id="adm-services-salary" placeholder="$0"
+                                        onchange="calculateAdminExpenses()"></div>
+
+                                <h5
+                                    style="margin-top: 15px; margin-bottom: 8px; color: #D4AF37; border-top: 1px solid #444; padding-top: 10px;">
+                                    Personal Adicional</h5>
+
+                                <!-- Emp 1 -->
+                                <div style="margin-bottom: 10px;">
+                                    <div style="display: flex; gap: 5px; margin-bottom: 2px;">
+                                        <input type="text" id="adm-emp1-role" placeholder="Cargo"
+                                            style="flex:1; font-size: 0.85em; padding: 5px; background: #333; color: white; border: 1px solid #555; border-radius: 4px;"
+                                            onchange="calculateAdminExpenses()">
+                                        <input type="text" id="adm-emp1-name" placeholder="Nombre"
+                                            style="flex:1; font-size: 0.85em; padding: 5px; background: #333; color: white; border: 1px solid #555; border-radius: 4px;"
+                                            onchange="calculateAdminExpenses()">
+                                    </div>
+                                    <input type="number" id="adm-emp1-salary" placeholder="Salario $"
+                                        style="width: 100%; padding: 5px; background: #333; color: white; border: 1px solid #555; border-radius: 4px;"
+                                        onchange="calculateAdminExpenses()">
+                                </div>
+
+                                <!-- Emp 2 -->
+                                <div style="margin-bottom: 10px;">
+                                    <div style="display: flex; gap: 5px; margin-bottom: 2px;">
+                                        <input type="text" id="adm-emp2-role" placeholder="Cargo"
+                                            style="flex:1; font-size: 0.85em; padding: 5px; background: #333; color: white; border: 1px solid #555; border-radius: 4px;"
+                                            onchange="calculateAdminExpenses()">
+                                        <input type="text" id="adm-emp2-name" placeholder="Nombre"
+                                            style="flex:1; font-size: 0.85em; padding: 5px; background: #333; color: white; border: 1px solid #555; border-radius: 4px;"
+                                            onchange="calculateAdminExpenses()">
+                                    </div>
+                                    <input type="number" id="adm-emp2-salary" placeholder="Salario $"
+                                        style="width: 100%; padding: 5px; background: #333; color: white; border: 1px solid #555; border-radius: 4px;"
+                                        onchange="calculateAdminExpenses()">
+                                </div>
+
+                                <!-- Emp 3 -->
+                                <div style="margin-bottom: 0;">
+                                    <div style="display: flex; gap: 5px; margin-bottom: 2px;">
+                                        <input type="text" id="adm-emp3-role" placeholder="Cargo"
+                                            style="flex:1; font-size: 0.85em; padding: 5px; background: #333; color: white; border: 1px solid #555; border-radius: 4px;"
+                                            onchange="calculateAdminExpenses()">
+                                        <input type="text" id="adm-emp3-name" placeholder="Nombre"
+                                            style="flex:1; font-size: 0.85em; padding: 5px; background: #333; color: white; border: 1px solid #555; border-radius: 4px;"
+                                            onchange="calculateAdminExpenses()">
+                                    </div>
+                                    <input type="number" id="adm-emp3-salary" placeholder="Salario $"
+                                        style="width: 100%; padding: 5px; background: #333; color: white; border: 1px solid #555; border-radius: 4px;"
+                                        onchange="calculateAdminExpenses()">
+                                </div>
+                            </div>
+
+                            <!-- Financiero -->
+                            <div class="insumo-card">
+                                <h4><i class="fa-solid fa-money-check-dollar elegant-icon"></i> Financiero</h4>
+                                <div class="form-group"><label>Cuota Préstamo Bancario:</label><input type="number"
+                                        id="adm-loan" placeholder="$0" onchange="calculateAdminExpenses()"></div>
+                                <div class="form-group"><label>Seguros:</label><input type="number" id="adm-insurance"
+                                        placeholder="$0" onchange="calculateAdminExpenses()"></div>
+                                <div class="form-group"><label>Otros Gastos:</label><input type="number" id="adm-others"
+                                        placeholder="$0" onchange="calculateAdminExpenses()"></div>
+                            </div>
+                        </div>
+
+                        <div class="total-insumos-section sticky-footer"
+                            style="background: #1e1e1e; border-top: 1px solid #D4AF37;">
+                            <h3>TOTAL GASTOS ADMINISTRATIVOS: <span id="total-admin-expenses">$0</span></h3>
+                            <h4 style="color: #ccc; font-size: 0.9em; margin-top: 5px;">COSTO OPERATIVO TOTAL (Insumos +
+                                Admin): <span id="grand-total-operational">$0</span></h4>
+
+                            <!-- New Financial Balance Section -->
+                            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #555;">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <h4 style="color: #81C784; margin: 0;"><i
+                                            class="fa-solid fa-hand-holding-dollar elegant-icon"></i> Total Ingresos
+                                        (Clientes):</h4>
+                                    <span id="total-income-display"
+                                        style="font-size: 1.2em; color: #81C784; font-weight: bold;">$0</span>
+                                </div>
+
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #333; border-radius: 8px; border: 1px solid #D4AF37;">
+                                    <h3 style="color: #D4AF37; margin: 0;">UTILIDAD NETA / BALANCE:</h3>
+                                    <span id="net-balance-display"
+                                        style="font-size: 1.5em; color: #white; font-weight: bold;">$0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <!-- TAB: CLIENTES -->
+                <div id="tab-clientes" class="tab-content">
+                    <div class="section-header" style="text-align: center; margin-bottom: 30px;">
+                        <h2 style="color: var(--white);">Gestión de Clientes</h2>
+                        <p style="color: #ccc;">Base de datos de clientes generada automáticamente desde las
+                            cotizaciones.</p>
+                    </div>
+
+                    <div class="clients-container"
+                        style="background: var(--card-bg); padding: 20px; border-radius: 12px; border: 1px solid #555;">
+
+                        <!-- Backup Controls -->
+                        <div class="data-actions"
+                            style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #444;">
+                            <h4 style="color: #D4AF37; margin-top: 0; margin-bottom: 10px;"><i
+                                    class="fa-solid fa-floppy-disk elegant-icon"></i> Respaldo de Seguridad
+                            </h4>
+                            <p style="color: #aaa; font-size: 0.9em; margin-bottom: 10px;">
+                                Si tiene problemas guardando datos, use estos botones para crear una copia de seguridad
+                                en su computadora.
+                            </p>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button onclick="exportData()" class="action-btn"><i class="fa-solid fa-download"></i>
+                                    Guardar Copia (Exportar)</button>
+                                <button onclick="importData()" class="action-btn"><i class="fa-solid fa-upload"></i>
+                                    Cargar Copia (Importar)</button>
+                                <input type="file" id="import-file" style="display: none;"
+                                    onchange="processImport(this)" accept=".json">
+                            </div>
+                        </div>
+
+                        <div class="search-bar" style="margin-bottom: 20px; display: flex; gap: 10px;">
+                            <input type="text" id="search-client" placeholder="Buscar cliente por nombre..."
+                                style="flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #555; background: #333; color: white;">
+                            <button onclick="createClient()" class="action-btn primary-btn"
+                                style="white-space: nowrap;">+ Nuevo Cliente</button>
+                        </div>
+
+                        <div class="clients-list" style="overflow-x: auto;">
+                            <table class="clients-table" style="width: 100%; border-collapse: collapse; color: white;">
+                                <thead>
+                                    <tr style="background: #333; text-align: left;">
+                                        <th style="padding: 12px;">Nombre</th>
+                                        <th style="padding: 12px;">Tipo</th>
+                                        <th style="padding: 12px;">Criadero</th>
+                                        <th style="padding: 12px;">Contacto</th>
+                                        <th style="padding: 12px;">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="clients-table-body">
+                                    <!-- Clients injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: CONTACTANOS -->
+                <div id="tab-contacto" class="tab-content" style="padding: 30px; text-align: center;">
+                    <h2 style="margin-bottom: 30px; color: #FFF;">CONTACTANOS</h2>
+                    <p style="margin-bottom: 40px; color: #666;">Estamos aquí para asesorarte en el mejor plan para tus
+                        ejemplares.</p>
+
+                    <div
+                        style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+                        <!-- Location -->
+                        <div style="padding: 30px; background: #434540; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: transform 0.3s ease; cursor: pointer; border: 1px solid #555;"
+                            onclick="window.open('https://www.google.com/maps/search/?api=1&query=Vereda+La+Lujuria+Antioquia+Colombia', '_blank')">
+                            <div style="color: #D4AF37; margin-bottom: 15px;">
+                                <i class="fa-solid fa-location-dot elegant-icon" style="font-size: 2.5em;"></i>
+                            </div>
+                            <h3 style="color: #FFF; margin-bottom: 10px;">Ubicación
+                            </h3>
+                            <p style="color: #FFF;">Vereda La Lujuria<br>Antioquia, Colombia</p>
+                            <span
+                                style="display: inline-block; margin-top: 10px; color: #D4AF37; font-size: 0.9em; font-weight: 600;">
+                                <i class="fa-solid fa-map-location-dot"></i> Abrir en Maps</span>
+                        </div>
+
+                        <!-- Phone -->
+                        <div
+                            style="padding: 30px; background: #434540; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: transform 0.3s ease; border: 1px solid #555;">
+                            <div style="color: #D4AF37; margin-bottom: 15px;">
+                                <i class="fa-solid fa-phone elegant-icon" style="font-size: 2.5em;"></i>
+                            </div>
+                            <h3 style="color: #FFF; margin-bottom: 10px;">Teléfono
+                            </h3>
+                            <p style="color: #FFF; font-size: 1.1em; font-weight: 600;">+57 301 635 3675</p>
+                            <button class="action-btn whatsapp-btn"
+                                onclick="window.open('https://wa.me/573016353675', '_blank')"
+                                style="margin-top: 15px; justify-content: center;">
+                                <i class="fa-brands fa-whatsapp"></i> Chatea con Nosotros
+                            </button>
+                        </div>
+
+                        <!-- Email -->
+                        <div style="padding: 30px; background: #434540; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: transform 0.3s ease; cursor: pointer; border: 1px solid #555;"
+                            onclick="window.location.href='mailto:criaderolalujuria@gmail.com'">
+                            <div style="color: #D4AF37; margin-bottom: 15px;">
+                                <i class="fa-solid fa-envelope elegant-icon" style="font-size: 2.5em;"></i>
+                            </div>
+                            <h3 style="color: #FFF; margin-bottom: 10px;">Correo
+                            </h3>
+                            <p style="color: #FFF; word-break: break-all;">criaderolalujuria@gmail.com</p>
+                            <span
+                                style="display: inline-block; margin-top: 10px; color: #D4AF37; font-size: 0.9em; font-weight: 600;">
+                                <i class="fa-solid fa-paper-plane"></i> Enviar Email</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px;">
+                        <h3>Horario de Atención</h3>
+                        <p>Lunes a Sábado: 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal (Custom Replacement for window.confirm) -->
+    <div id="confirmation-modal" class="modal-overlay hidden"
+        style="z-index: 20002; display:none; justify-content:center; align-items:center; background:rgba(0,0,0,0.85); position:fixed; top:0; left:0; width:100%; height:100%;">
+        <div class="modal-content"
+            style="background:#2c2f28; padding:25px; border-radius:12px; border:1px solid #555; max-width:400px; width:90%; color:white; text-align:center; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+            <h3 style="color:#FF5252; margin-top:0;">⚠️ Confirmación</h3>
+            <p id="confirmation-msg" style="font-size:1.1em; margin: 20px 0;">¿Confirma esta acción?</p>
+            <div style="margin-top:25px; display:flex; justify-content:center; gap:15px;">
+                <button id="btn-confirm-no"
+                    style="padding:12px 24px; background:#555; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:600;">CANCELAR</button>
+                <button id="btn-confirm-yes"
+                    style="padding:12px 24px; background:#D32F2F; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:800; box-shadow: 0 2px 8px rgba(211,47,47,0.4);">ELIMINAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Validation Modal -->
+    <div id="validation-modal" class="modal-overlay hidden" style="z-index: 20000;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚠️ Faltan Datos</h3>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-message">Por favor complete la información requerida.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-ok-btn" class="action-btn primary-btn">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 NIVAS LEGADO EQUINO. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function calculateAgeInline(input) {
+            const ageInput = document.getElementById('horse-age');
+            const val = input.value;
+
+            if (!val) {
+                ageInput.value = '';
+                return;
+            }
+
+            try {
+                const parts = val.split('-');
+                if (parts.length !== 3) return;
+
+                const birthYear = parseInt(parts[0], 10);
+                const birthMonth = parseInt(parts[1], 10) - 1;
+                const birthDay = parseInt(parts[2], 10);
+
+                const today = new Date();
+                let years = today.getFullYear() - birthYear;
+                let months = today.getMonth() - birthMonth;
+                let days = today.getDate() - birthDay;
+
+                if (days < 0) {
+                    months--;
+                }
+                if (months < 0) {
+                    years--;
+                    months += 12;
+                }
+
+                ageInput.value = `${years} Años, ${months} Meses`;
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // --- INLINE HORSE MANAGEMENT ---
+        let editingHorseId = null;
+
+        function getHorsesInline() {
+            return JSON.parse(localStorage.getItem('my_horses') || '[]');
+        }
+
+        function saveHorsesInline(horses) {
+            localStorage.setItem('my_horses', JSON.stringify(horses));
+        }
+
+        function renderHorsesInline() {
+            const horsesGrid = document.getElementById('horses-grid');
+            const horses = getHorsesInline();
+            horsesGrid.innerHTML = '';
+
+            if (horses.length === 0) {
+                horsesGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #888;">No hay ejemplares registrados aún.</p>';
+                return;
+            }
+
+            horses.forEach(horse => {
+                const card = document.createElement('div');
+                card.className = 'horse-card';
+
+                const imgTag = horse.photo ? `<img src="${horse.photo}" alt="${horse.name}">` : `<div style="width:100%;height:100%;background:#eee;display:flex;justify-content:center;align-items:center;color:#aaa;">Sin Foto</div>`;
+
+                card.innerHTML = `
+                    <div class="card-image">
+                        ${imgTag}
+                        <div class="card-badge">${horse.paso}</div>
+                    </div>
+                    <div class="card-details">
+                        <span class="reg-number">${horse.reg}</span>
+                        <h4>${horse.name}</h4>
+                        <div class="detail-row"><span>Edad:</span> <span>${horse.age}</span></div>
+                        <div class="detail-row"><span>Color:</span> <span>${horse.color}</span></div>
+                        <div class="detail-row"><span>Sexo:</span> <span>${horse.sex}</span></div>
+                        <div class="detail-row"><span>Ubicación:</span> <span>${horse.location}</span></div>
+                        <div style="margin-top: 15px; padding-top: 10px; border-top: 1px dashed #eee;">
+                            <div class="detail-row"><small>Padre:</small> <small>${horse.father}</small></div>
+                            <div class="detail-row"><small>Madre:</small> <small>${horse.mother}</small></div>
+                        </div>
+                    </div>
+                    <div class="card-actions" style="display: flex; gap: 5px;">
+                        <button class="action-btn" style="flex: 1; padding: 8px; font-size: 0.9em; justify-content: center;" onclick="editHorseInline(${horse.id})"><i class="fa-solid fa-pen-to-square"></i> Editar</button>
+                        <button class="action-btn" style="flex: 1; padding: 8px; font-size: 0.9em; justify-content: center;" onclick="deleteHorseInline(${horse.id})"><i class="fa-solid fa-trash-can"></i> Eliminar</button>
+                    </div>
+                `;
+                horsesGrid.appendChild(card);
+            });
+        }
+
+        function deleteHorseInline(id) {
+            if (confirm('¿Está seguro de eliminar este ejemplar?')) {
+                let horses = getHorsesInline();
+                horses = horses.filter(h => h.id !== id);
+                saveHorsesInline(horses);
+                renderHorsesInline();
+
+                // If deleting the one currently being edited, reset form
+                if (editingHorseId === id) {
+                    cancelEditInline();
+                }
+            }
+        }
+
+        function editHorseInline(id) {
+            const horses = getHorsesInline();
+            const horse = horses.find(h => h.id === id);
+            if (!horse) return;
+
+            // Populate form
+            document.getElementById('horse-name').value = horse.name || '';
+            document.getElementById('horse-reg').value = horse.reg || '';
+            document.getElementById('horse-birth').value = horse.birth || '';
+            document.getElementById('horse-age').value = horse.age || '';
+            document.getElementById('horse-breeder').value = horse.breeder || 'Criadero La Lujuria';
+            document.getElementById('horse-paso').value = horse.paso || '';
+            document.getElementById('horse-location').value = horse.location || '';
+            document.getElementById('horse-sex').value = horse.sex || 'Macho';
+            document.getElementById('horse-color').value = horse.color || '';
+            document.getElementById('horse-father').value = horse.father || '';
+            document.getElementById('horse-mother').value = horse.mother || '';
+
+            // Handle photo
+            const previewImg = document.getElementById('preview-img');
+            const previewText = document.querySelector('.photo-preview span');
+            if (horse.photo) {
+                previewImg.src = horse.photo;
+                previewImg.classList.remove('hidden');
+                previewText.classList.add('hidden');
+            } else {
+                previewImg.src = '';
+                previewImg.classList.add('hidden');
+                previewText.classList.remove('hidden');
+            }
+
+            // Set UI state
+            editingHorseId = id;
+            const btnSave = document.getElementById('btn-save-horse-inline');
+            const btnCancel = document.getElementById('btn-cancel-edit');
+
+            btnSave.textContent = 'Actualizar Ejemplar';
+            btnCancel.style.display = 'block';
+
+            // Scroll to form
+            document.querySelector('.horse-form-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function cancelEditInline() {
+            editingHorseId = null;
+
+            // Reset form
+            document.querySelectorAll('.horse-form-card input, .horse-form-card select').forEach(i => {
+                if (i.id !== 'horse-breeder') i.value = '';
+            });
+            document.getElementById('horse-breeder').value = 'Criadero La Lujuria'; // Reset default
+
+            // Reset photo
+            const previewImg = document.getElementById('preview-img');
+            previewImg.src = '';
+            previewImg.classList.add('hidden');
+            document.querySelector('.photo-preview span').classList.remove('hidden');
+
+            // Reset buttons
+            const btnSave = document.getElementById('btn-save-horse-inline');
+            const btnCancel = document.getElementById('btn-cancel-edit');
+
+            btnSave.textContent = 'Guardar Ejemplar';
+            btnCancel.style.display = 'none';
+        }
+
+        function saveHorseInline() {
+            const name = document.getElementById('horse-name').value;
+            if (!name) {
+                alert('El nombre del ejemplar es obligatorio.');
+                return;
+            }
+
+            const previewImg = document.getElementById('preview-img');
+            const photoSrc = (previewImg.src && !previewImg.classList.contains('hidden')) ? previewImg.src : null;
+
+            const horseData = {
+                name: name,
+                reg: document.getElementById('horse-reg').value,
+                birth: document.getElementById('horse-birth').value,
+                age: document.getElementById('horse-age').value,
+                breeder: document.getElementById('horse-breeder').value,
+                paso: document.getElementById('horse-paso').value,
+                location: document.getElementById('horse-location').value,
+                sex: document.getElementById('horse-sex').value,
+                color: document.getElementById('horse-color').value,
+                father: document.getElementById('horse-father').value,
+                mother: document.getElementById('horse-mother').value,
+                photo: photoSrc
+            };
+
+            let horses = getHorsesInline();
+
+            if (editingHorseId) {
+                // Update existing
+                const index = horses.findIndex(h => h.id === editingHorseId);
+                if (index !== -1) {
+                    horses[index] = { ...horses[index], ...horseData };
+                    alert('¡Ejemplar actualizado exitosamente!');
+                }
+                cancelEditInline(); // Reset UI
+            } else {
+                // Create new
+                const newHorse = {
+                    id: Date.now(),
+                    ...horseData
+                };
+                horses.push(newHorse);
+                cancelEditInline(); // Reset UI (clears form)
+                alert('¡Ejemplar guardado exitosamente!');
+            }
+
+            saveHorsesInline(horses);
+            renderHorsesInline();
+        }
+
+        // --- PACKAGE DESCRIPTIONS ---
+        const PACKAGE_DESCRIPTIONS = {
+            'pesebrera_basic': [
+                'Heno a voluntad',
+                'Concentrado dosificado',
+                'Sal mineralizada',
+                'Agua potable',
+                'Acicalamiento diario (rasqueta, cepillo, trapo y limpia cascos)',
+                'Limpieza de pesebrera dos veces al día',
+                'Cama de viruta de madera',
+                'Libertad'
+            ],
+            'pesebrera_premium': [
+                'Heno a voluntad',
+                'Concentrado dosificado',
+                'Sal mineralizada',
+                'Agua potable',
+                'Acicalamiento diario (rasqueta, cepillo, trapo y limpia cascos)',
+                'Limpieza de pesebrera dos veces al día',
+                'Cama de viruta de madera',
+                'Libertad',
+                'Entrenamiento',
+                'Herrada'
+            ],
+            'pesebrera_doma': [
+                'Heno a voluntad',
+                'Concentrado dosificado',
+                'Sal mineralizada',
+                'Agua potable',
+                'Acicalamiento diario (rasqueta, cepillo, trapo y limpia cascos)',
+                'Limpieza de pesebrera dos veces al día',
+                'Cama de viruta de madera',
+                'Libertad',
+                'Doma',
+                '(No incluye herrada, ni aplomada)'
+            ],
+            'libertad_basic': [
+                'Buen potrero',
+                'Agua',
+                'Sal mineralizada',
+                '1 kilo de concentrado diario'
+            ],
+            'libertad_premium': [
+                'Buen potrero',
+                'Agua',
+                'Sal mineralizada',
+                '1 kilo de concentrado diario',
+                'Pasto del potrero',
+                'Aplomada'
+            ]
+        };
+
+        window.updateFeaturesList = function () {
+            const selected = document.querySelector('input[name="plan"]:checked');
+            if (!selected) return;
+
+            const features = PACKAGE_DESCRIPTIONS[selected.value] || [];
+            const list = document.getElementById('features-list');
+
+            if (list) {
+                if (features.length > 0) {
+                    list.innerHTML = features.map(f => `<li style="margin-bottom: 5px; color: #FFF;">${f}</li>`).join('');
+                } else {
+                    list.innerHTML = '<li style="color: #FFF;">Seleccione un paquete para ver detalle</li>';
+                }
+            }
+        };
+
+        // --- TAB SWITCHIING INLINE ---
+        window.switchTabInline = function (tabId) {
+            // Update Buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-tab') === tabId) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Update Content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // DYANMIC HEADER TITLES
+            const TAB_TITLES = {
+                'inicio': "PLANIFICADOR DE PRESUPUESTO",
+                'planes': "NUESTROS PAQUETES Y SERVICIOS",
+                'insumos': "CALCULA LOS INSUMOS DE TU CRIADERO O PESEBRERAS",
+                'criadero': "CONOCE NUESTRA GENETICA",
+                'clientes': "NUESTROS CLIENTES",
+                'contacto': "ESTAMOS PARA DARTE EL MEJOR SERVICIO"
+            };
+            const header = document.getElementById('dynamic-header-title');
+            if (header && TAB_TITLES[tabId]) {
+                header.textContent = TAB_TITLES[tabId];
+            }
+        };
+        // Initialize on load
+        window.onload = function () {
+            // Attempt migration from potential legacy key
+            try {
+                const legacy = localStorage.getItem('horses');
+                const current = localStorage.getItem('my_horses');
+                if (legacy && (!current || current === '[]')) {
+                    localStorage.setItem('my_horses', legacy);
+                    console.log('Migrated legacy horses data');
+                }
+            } catch (e) { console.error('Migration failed', e); }
+
+            if (typeof window.renderHorsesInline === 'function') {
+                window.renderHorsesInline();
+            }
+            // Force initial feature list update
+            setTimeout(window.updateFeaturesList, 100);
+
+
+        };
+
+
+    </script>
+
+
+
+    <!-- Client Horses Management Modal (GLOBAL) -->
+    <div id="client-horses-modal"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.9); z-index: 10000; display: none; flex-direction: column; overflow-y: auto;">
+
+        <div class="modal-header-sticky"
+            style="background: #1e1e1e; padding: 20px; border-bottom: 2px solid #555; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10;">
+            <div>
+                <h2 id="client-horses-title" style="color: #fff; margin: 0;">Caballos de: Cliente</h2>
+                <p style="color: #bbb; margin: 5px 0 0;">Gestione los ejemplares de este cliente aquí.</p>
+            </div>
+            <div style="display: flex; gap: 1; align-items: center;">
+                <button onclick="goToClientsTab()"
+                    style="background: #333; color: white; border: 1px solid #555; padding: 8px 15px; border-radius: 4px; cursor: pointer; margin-right: 15px; font-size: 14px; display: flex; align-items: center; gap: 5px;">
+                    <span>➜</span> Volver a Clientes
+                </button>
+                <button id="close-client-horses-btn" onclick="closeClientHorsesModal()"
+                    style="background: none; border: none; font-size: 40px; color: #fff; cursor: pointer;">&times;</button>
+            </div>
+        </div>
+
+        <div style="padding: 20px; max-width: 1200px; margin: 0 auto; width: 100%;">
+
+            <!-- Add New Horse Form (Collapsible) -->
+            <div
+                style="background: #2c2f28; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #444;">
+                <h3 style="color: #81C784; margin-top: 0;">+ Nuevo Caballo</h3>
+                <div class="form-grid"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+
+                    <!-- Photo Upload -->
+                    <div class="form-group full-width photo-upload-group"
+                        style="grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
+                        <label for="ch-photo" style="margin-bottom: 10px; color: #81C784;">Foto del Ejemplar</label>
+                        <div class="photo-preview" onclick="document.getElementById('ch-photo').click()"
+                            style="width: 120px; height: 120px; background: #444; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; border: 3px solid #555; position: relative; transition: border-color 0.3s;">
+                            <span id="ch-preview-placeholder" style="font-size: 30px; color: #888;">+</span>
+                            <img id="ch-preview-img" class="hidden" alt="Vista previa"
+                                style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                        </div>
+                        <input type="file" id="ch-photo" accept="image/*" style="display: none;"
+                            onchange="previewClientHorsePhoto(this)">
+                        <small style="color: #888; margin-top: 5px;">Click para subir foto</small>
+                    </div>
+
+                    <!-- Basic Fields -->
+                    <div class="form-group"><label>Nombre</label><input type="text" id="ch-name" placeholder="Nombre">
+                    </div>
+                    <div class="form-group"><label>Registro</label><input type="text" id="ch-reg"
+                            placeholder="Registro"></div>
+                    <div class="form-group"><label>Color</label><input type="text" id="ch-color" placeholder="Color">
+                    </div>
+                    <div class="form-group"><label>Sexo</label>
+                        <select id="ch-sex"
+                            style="padding: 10px; width: 100%; background: #444; color: white; border: 1px solid #555;">
+                            <option value="Macho">Macho</option>
+                            <option value="Hembra">Hembra</option>
+                            <option value="Castrado">Castrado</option>
+                        </select>
+                    </div>
+
+                    <!-- Age Logic -->
+                    <div class="form-group"><label>Fecha Nacimiento</label><input type="date" id="ch-birth"
+                            onchange="calculateAgeClientHorse()"></div>
+                    <div class="form-group"><label>Edad</label><input type="text" id="ch-age" readonly
+                            placeholder="Auto"></div>
+
+                    <!-- Details -->
+                    <div class="form-group"><label>Paso</label>
+                        <select id="ch-paso"
+                            style="padding: 10px; width: 100%; background: #444; color: white; border: 1px solid #555;">
+                            <option value="">Seleccionar...</option>
+                            <option value="P1 - Trote y Galope">P1 - Trote y Galope</option>
+                            <option value="P2 - Trocha y Galope">P2 - Trocha y Galope</option>
+                            <option value="P3 - Trocha Pura Colombiana">P3 - Trocha Pura Colombiana</option>
+                            <option value="P4 - Paso Fino Colombiano">P4 - Paso Fino Colombiano</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group"><label>Tipo de Servicio</label>
+                        <select id="ch-service"
+                            style="padding: 10px; width: 100%; background: #444; color: white; border: 1px solid #555;">
+                            <option value="">Sin Servicio Asignado</option>
+                            <option value="pesebrera_basic">Pesebrera Básica ($1.100.000)</option>
+                            <option value="pesebrera_premium">Pesebrera Premium ($1.570.000)</option>
+                            <option value="pesebrera_doma">Pesebrera Doma ($1.385.000)</option>
+                            <option value="libertad_basic">Libertad Básica ($530.000)</option>
+                            <option value="libertad_premium">Libertad Premium ($575.000)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group"><label>Fecha Inicio Servicio</label>
+                        <input type="date" id="ch-service-start">
+                    </div>
+
+                    <div class="form-group full-width" style="grid-column: 1 / -1;">
+                        <label style="margin-bottom: 10px; display: block;">Servicios Extra</label>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                <input type="checkbox" name="ch_extra" value="entrenamiento"> Entrenamiento ($350.000)
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                <input type="checkbox" name="ch_extra" value="herrada"> Herrada ($150.000)
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                <input type="checkbox" name="ch_extra" value="plomada"> Aplomada ($80.000)
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                <input type="checkbox" name="ch_extra" value="doma"> Doma ($285.000)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 15px; text-align: right;">
+                    <button onclick="saveClientHorse()" class="action-btn primary-btn">Guardar Caballo</button>
+                </div>
+            </div>
+
+            <!-- Client Horses Grid -->
+            <div id="client-horses-grid" class="horses-grid">
+                <!-- Cards injected via JS -->
+            </div>
+        </div>
+    </div>
+    <!-- Invoice Actions Modal -->
+    <div id="invoice-modal" class="modal-overlay"
+        style="display: none; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);">
+        <div class="modal-content"
+            style="text-align: center; max-width: 400px; background: #1e1e1e; color: #f0f0f0; border: 1px solid #444; border-radius: 12px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+
+            <!-- Header -->
+            <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 15px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="#D4AF37" fill="none" stroke-linecap="round" stroke-linejoin="round"
+                    style="margin-bottom: 10px;">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                    <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+                    <path d="M9 15l2 2l4 -4" />
+                </svg>
+                <h3 style="color: #D4AF37; margin: 0; font-family: 'Bellefair', serif; letter-spacing: 1px;">FACTURA
+                    GENERADA</h3>
+                <p id="invoice-modal-client" style="color: #aaa; margin: 5px 0 0; font-size: 0.95em;">Cliente</p>
+                <div style="margin-top: 10px;">
+                    <label style="color: #888; font-size: 0.8em; margin-right: 5px;">Fecha de Facturación:</label>
+                    <input type="date" id="invoice-date" onchange="regenerateInvoice()"
+                        style="background: #333; color: white; border: 1px solid #444; border-radius: 4px; padding: 4px 8px; font-size: 0.9em;">
+                </div>
+                <p id="invoice-modal-total" style="color: #fff; font-weight: bold; font-size: 1.4em; margin-top: 10px;">
+                    Total: $0</p>
+            </div>
+
+
+            <!-- Section for Adding Extras -->
+            <div id="invoice-extras-section"
+                style="margin-bottom: 25px; background: #2a2a2a; padding: 15px; border-radius: 8px; border: 1px solid #333;">
+                <h4
+                    style="color: #D4AF37; margin: 0 0 12px 0; font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.5px;">
+                    Agrega Servicios Adicionales</h4>
+
+                <div style="display: flex; gap: 8px; flex-direction: column; margin-bottom: 12px;">
+                    <select id="extra-type"
+                        style="padding: 10px; background: #333; color: white; border: 1px solid #444; border-radius: 4px; width: 100%;">
+                        <option value="Veterinaria">Veterinaria</option>
+                        <option value="Suplementos">Suplementos</option>
+                        <option value="Vacunación">Vacunación</option>
+                        <option value="Inseminación">Inseminación</option>
+                        <option value="Odontología">Odontología</option>
+                        <option value="Herraje">Herraje</option>
+                        <option value="Transporte">Transporte</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+
+                    <!-- Horse Selector -->
+                    <select id="extra-horse-select"
+                        style="padding: 10px; background: #333; color: white; border: 1px solid #444; border-radius: 4px; width: 100%; display: none;">
+                        <option value="">Seleccionar Caballo (Opcional)</option>
+                    </select>
+
+                    <input type="text" id="extra-desc" placeholder="Detalle (Ej: Vacuna Influenza)"
+                        style="padding: 10px; background: #333; color: white; border: 1px solid #444; border-radius: 4px;">
+
+                    <input type="number" id="extra-price" placeholder="Precio ($)"
+                        style="padding: 10px; background: #333; color: white; border: 1px solid #444; border-radius: 4px;">
+                </div>
+
+                <button onclick="addOneOffService()"
+                    style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; border: none; padding: 10px; border-radius: 4px; cursor: pointer; font-size: 0.9em; width: 100%; font-weight: bold; transition: opacity 0.2s;">
+                    + AGREGAR ITEM
+                </button>
+
+                <!-- List of items to review/remove -->
+                <div id="invoice-items-list"
+                    style="margin-top: 15px; max-height: 120px; overflow-y: auto; text-align: left; background: #1a1a1a; color: #ddd; padding: 8px; border-radius: 4px; border: 1px solid #333; font-size: 0.85em;">
+                    <!-- Items injected via JS -->
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button id="btn-preview-invoice" onclick="previewInvoice()" class="action-btn"
+                    style="justify-content: center; grid-column: 1 / -1;">
+                    <i class="fa-solid fa-eye"></i> Ver Factura
+                </button>
+
+                <button id="btn-download-invoice" onclick="downloadInvoice()" class="action-btn"
+                    style="justify-content: center;">
+                    <i class="fa-solid fa-file-pdf"></i> Descargar
+                </button>
+
+                <button id="btn-whatsapp-invoice" onclick="sendInvoiceWhatsApp()" class="action-btn"
+                    style="justify-content: center;">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </button>
+
+                <button id="btn-email-invoice" onclick="sendInvoiceEmail()" class="action-btn"
+                    style="justify-content: center; grid-column: 1 / -1; margin-top: 5px;">
+                    <i class="fa-solid fa-envelope"></i> Enviar por Correo
+                </button>
+            </div>
+
+            <button onclick="document.getElementById('invoice-modal').style.display='none'"
+                style="margin-top: 25px; background: none; border: none; color: #888; cursor: pointer; text-decoration: underline; font-size: 0.9em;">Cerrar
+                sin guardar</button>
+        </div>
+    </div>
+
+    <!-- CRIADERO MODAL (Horse Registration) -->
+    <div id="criadero-modal"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.95); z-index: 10000; display: none; flex-direction: column; overflow-y: auto;">
+
+        <div class="modal-header-sticky"
+            style="background: #1e1e1e; padding: 20px; border-bottom: 2px solid #555; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10;">
+            <div>
+                <h2 style="color: #D4AF37; margin: 0; font-family: 'Cinzel', serif;">Gestión de Criadero</h2>
+                <p style="color: #bbb; margin: 5px 0 0;">Inventario de Ejemplares La Lujuria</p>
+            </div>
+            <button onclick="closeCriaderoModal()"
+                style="background: none; border: none; font-size: 40px; color: #fff; cursor: pointer;">&times;</button>
+        </div>
+
+        <div style="padding: 20px; max-width: 1000px; margin: 0 auto; width: 100%;">
+            <!-- MOVED CONTENT: Form & Grid -->
+            <div id="criadero-section" class="criadero-container" style="text-align: left;">
+                <div class="horse-form-card" style="box-shadow: none; border: 1px solid #444;">
+                    <h3 style="text-align: center; color: #D4AF37; font-family: 'Cinzel', serif;">Registro de Ejemplar
+                    </h3>
+                    <div class="form-grid">
+                        <!-- Photo Upload -->
+                        <div class="form-group photo-upload-group">
+                            <label>Foto del Ejemplar</label>
+                            <div class="photo-placeholder" onclick="document.getElementById('horse-photo').click()">
+                                <div class="photo-preview">
+                                    <span>+ Añadir Foto</span>
+                                    <img id="preview-img" class="hidden" src="" alt="Vista previa">
+                                </div>
+                            </div>
+                            <input type="file" id="horse-photo" accept="image/*" onchange="handlePhotoUpload(this)"
+                                hidden>
+                        </div>
+
+                        <!-- Basic Info -->
+                        <div class="text-inputs" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="horse-name">Nombre del Ejemplar</label>
+                                <input type="text" id="horse-name" placeholder="Ej. Lujuria de Villa">
+                            </div>
+                            <div class="form-group">
+                                <label for="horse-reg">Registro</label>
+                                <input type="text" id="horse-reg" placeholder="REG-123">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="horse-birth">Fecha de Nacimiento</label>
+                                <input type="date" id="horse-birth" onchange="calculateAgeInline(this)">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Edad (Calculada)</label>
+                                <input type="text" id="horse-age" readonly placeholder="Edad automática"
+                                    class="readonly-input">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="horse-breeder">Criadero</label>
+                                <input type="text" id="horse-breeder" value="Criadero La Lujuria">
+                            </div>
+                            <div class="form-group">
+                                <label for="horse-paso">Tipo de Paso</label>
+                                <select id="horse-paso">
+                                    <option value="">Seleccionar...</option>
+                                    <option value="P1 - Trote y Galope">P1 - Trote y Galope</option>
+                                    <option value="P2 - Trocha y Galope">P2 - Trocha y Galope</option>
+                                    <option value="P3 - Trocha Pura Colombiana">P3 - Trocha Pura Colombiana</option>
+                                    <option value="P4 - Paso Fino Colombiano">P4 - Paso Fino Colombiano</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="horse-location">Locación</label>
+                                <input type="text" id="horse-location" placeholder="Pesebrera / Potrero">
+                            </div>
+                            <div class="form-group">
+                                <label for="horse-sex">Sexo</label>
+                                <select id="horse-sex">
+                                    <option value="Macho">Macho</option>
+                                    <option value="Hembra">Hembra</option>
+                                    <option value="Castrado">Castrado</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label for="horse-color">Color</label>
+                                <input type="text" id="horse-color" placeholder="Ej. Castano, Zaino">
+                            </div>
+
+                            <!-- Parentage -->
+                            <div class="form-group">
+                                <label for="horse-father">Padre</label>
+                                <input type="text" id="horse-father" placeholder="Nombre del Padre">
+                            </div>
+                            <div class="form-group">
+                                <label for="horse-mother">Madre</label>
+                                <input type="text" id="horse-mother" placeholder="Nombre de la Madre">
+                            </div>
+
+                            <!-- Services Extra -->
+                        </div>
+
+                        <!-- Save Button -->
+                        <button class="action-btn full-width" onclick="saveHorseInline()" id="btn-save-horse-inline"
+                            style="grid-column: 1 / -1; margin-top: 20px;">
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar Caballo
+                        </button>
+
+                        <!-- Cancel Edit Button (Hidden by default) -->
+                        <button class="action-btn full-width" onclick="cancelEditInline()" id="btn-cancel-edit"
+                            style="display:none; background-color: #555; margin-top: 10px; grid-column: 1 / -1;">Cancelar
+                            Edición</button>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <h3 style="text-align: center; color: #fff; margin-bottom: 20px; font-family: 'Cinzel', serif;">
+                        Nuestros Ejemplares</h3>
+                    <div id="horses-grid" class="horses-grid">
+                        <!-- Dynamic Content -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- CLIENT EDIT MODAL (Re-added) -->
+    <div id="edit-client-modal" class="modal-overlay hidden" style="z-index: 10000; display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Cliente</h3>
+                <button id="close-edit-modal-btn" class="close-btn"
+                    onclick="document.getElementById('edit-client-modal').style.display='none'">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-client-id">
+                <div class="form-group">
+                    <label>Nombre Completo:</label>
+                    <input type="text" id="edit-client-name" placeholder="Nombre del cliente">
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Cliente:</label>
+                    <select id="edit-client-type">
+                        <option value="natural">Persona Natural</option>
+                        <option value="criadero">Criadero</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nombre del Criadero (Opcional):</label>
+                    <input type="text" id="edit-client-criadero" placeholder="Si aplica">
+                </div>
+                <div class="form-group">
+                    <label>Teléfono:</label>
+                    <input type="text" id="edit-client-phone" placeholder="+57...">
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="edit-client-email" placeholder="cliente@example.com">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-edit-btn" class="action-btn"
+                    onclick="document.getElementById('edit-client-modal').style.display='none'">Cancelar</button>
+                <button id="save-edit-client-btn" class="action-btn primary-btn">Guardar Cliente</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Horses Management Modal -->
+    <div id="client-horses-modal" class="modal-overlay hidden" style="z-index: 10001; display: none;">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h3 id="ch-modal-title">Administrar Caballos del Cliente</h3>
+                <button onclick="closeClientHorsesModal()" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="split-view">
+                    <!-- Left: List -->
+                    <div class="list-section" style="width: 40%; border-right: 1px solid #444; padding-right: 15px;">
+                        <h4>Ejemplares Registrados</h4>
+                        <div id="client-horses-list" class="scrollable-list"
+                            style="max-height: 400px; overflow-y: auto;">
+                            <!-- Items -->
+                        </div>
+                        <button class="action-btn full-width" onclick="prepareNewClientHorse()"
+                            style="margin-top: 10px;">+ Agregar Caballo</button>
+                    </div>
+
+                    <!-- Right: Form -->
+                    <div class="form-section" style="width: 60%; padding-left: 15px;">
+                        <div class="form-group photo-upload-group">
+                            <label>Foto del Ejemplar</label>
+                            <div class="photo-placeholder" onclick="document.getElementById('ch-photo').click()">
+                                <div id="ch-preview-placeholder" class="photo-preview">
+                                    <span>+ Añadir Foto</span>
+                                </div>
+                                <img id="ch-preview-img" class="hidden" src="" alt="Vista previa"
+                                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: none;">
+                            </div>
+                            <input type="file" id="ch-photo" accept="image/*" onchange="handleClientHorsePhoto(this)"
+                                hidden>
+                        </div>
+
+                        <div class="form-group"><label>Nombre:</label><input type="text" id="ch-name"></div>
+                        <div class="form-grid">
+                            <div class="form-group"><label>Reg:</label><input type="text" id="ch-reg"></div>
+                            <div class="form-group"><label>Color:</label><input type="text" id="ch-color"></div>
+                            <div class="form-group"><label>Sexo:</label>
+                                <select id="ch-sex">
+                                    <option value="Macho">Macho</option>
+                                    <option value="Hembra">Hembra</option>
+                                    <option value="Castrado">Castrado</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group"><label>F. Nacimiento:</label><input type="date" id="ch-birth"
+                                    onchange="calculateClientHorseAge(this)"></div>
+                            <div class="form-group"><label>Edad:</label><input type="text" id="ch-age" readonly></div>
+                        </div>
+                        <div class="form-group"><label>Andar:</label>
+                            <select id="ch-paso">
+                                <option value="">Seleccionar...</option>
+                                <option value="P1">P1 - Trote y Galope</option>
+                                <option value="P2">P2 - Trocha y Galope</option>
+                                <option value="P3">P3 - Trocha Pura</option>
+                                <option value="P4">P4 - Paso Fino</option>
+                            </select>
+                        </div>
+
+                        <h4 style="margin-top: 15px; color: #D4AF37;">Servicios Adicionales</h4>
+                        <div class="form-group"><label>Servicio:</label>
+                            <select id="ch-service">
+                                <option value="">Sin Servicio Adicional</option>
+                                <option value="Potrero">Potrero</option>
+                                <option value="Pesebrera">Pesebrera</option>
+                                <option value="Entrenamiento">Entrenamiento</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Inicio Servicio:</label><input type="date" id="ch-service-start">
+                        </div>
+
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="ch_extra" value="Herrada"> Herrada</label>
+                            <label><input type="checkbox" name="ch_extra" value="Veterinaria"> Veterinaria</label>
+                            <label><input type="checkbox" name="ch_extra" value="Transporte"> Transporte</label>
+                        </div>
+
+                        <div style="margin-top: 20px; text-align: right;">
+                            <button class="action-btn primary-btn" onclick="saveClientHorse()">Guardar Caballo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Tag Starts Here -->
+    <script>
+        // --- CRIADERO MODAL LOGIC ---
+        function openCriaderoModal() {
+            const modal = document.getElementById('criadero-modal');
+            if (modal) {
+                modal.style.display = 'flex';
+                // Ensure grid is fresh
+                if (typeof renderHorsesInline === 'function') renderHorsesInline();
+            }
+        }
+
+        function closeCriaderoModal() {
+            const modal = document.getElementById('criadero-modal');
+            if (modal) modal.style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>

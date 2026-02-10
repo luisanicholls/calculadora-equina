@@ -1,0 +1,1279 @@
+:root {
+    --primary-color: #222822;
+    /* Dark Green/Black (Background) */
+    --accent-color: #434540;
+    /* Dark Grey/Green (Secondary/Cards) */
+    --bg-color: #222822;
+    /* Dark Background */
+    --text-color: #FFFFFF !important;
+    /* Pure White Text */
+    --white: #FFFFFF !important;
+    --card-bg: #434540;
+    /* New variable for cards */
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color) !important;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Bellefair', serif;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 60vh;
+    background-image: url('hero.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--white);
+    opacity: 1;
+}
+
+/* Calculator Section */
+.calculator-section {
+    padding: 4rem 1rem;
+    display: flex;
+    justify-content: center;
+    margin-top: -80px;
+    /* Slight overlap with hero */
+    position: relative;
+    z-index: 2;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    /* Increased from 600px for side-by-side view */
+}
+
+/* ... existing styles ... */
+
+/* Split View Layout */
+.split-view {
+    display: flex;
+    gap: 20px;
+}
+
+.management-column {
+    flex: 1;
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #555;
+}
+
+.column-header {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.column-header h3 {
+    font-size: 1.1rem;
+    color: var(--white);
+    margin: 0;
+}
+
+.horse-count-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #555;
+    background: #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.horse-count-control input {
+    width: 50px;
+    padding: 5px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Dense Insumos Grid Override for Split View */
+.insumos-grid.dense {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.insumos-grid.dense .insumo-card {
+    display: grid;
+    /* Strict 2-column layout for consistent alignment */
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 20px;
+    align-items: start;
+}
+
+/* Title spans full width at top */
+.insumos-grid.dense .insumo-card h4 {
+    grid-column: 1 / -1;
+    margin: 0 0 10px 0;
+    text-align: left;
+    font-size: 1.1rem;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 5px;
+}
+
+/* Form groups layout */
+.insumos-grid.dense .form-group {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    /* Take full height of grid cell */
+}
+
+.insumos-grid.dense .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.insumos-grid.dense .form-group input {
+    width: 60%;
+    /* Original width was fine, 100% is also fine but let's stick to consistent style */
+    width: 100%;
+    margin-top: auto;
+    /* Push input to bottom of flex container */
+}
+
+/* Result box spans full width at bottom */
+.insumos-grid.dense .result-box {
+    grid-column: 1 / -1;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed #ccc;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    /* Clean stacking */
+    align-items: flex-end;
+    /* Align right */
+}
+
+.insumos-grid.dense .result-box p {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--white);
+}
+
+.insumos-grid.dense .result-box small {
+    display: block;
+    font-size: 0.8rem;
+    color: #CCC;
+    margin-top: 0;
+}
+
+/* Responsive adjustment for very small screens */
+@media (max-width: 480px) {
+    .insumos-grid.dense .insumo-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .split-view {
+        flex-direction: column;
+    }
+
+    .insumos-grid.dense {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .insumos-grid.dense .insumo-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .insumos-grid.dense .form-group label {
+        display: block;
+    }
+}
+
+@media (max-width: 600px) {
+    .calculator-card {
+        padding: 1.5rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
+
+.calculator-card {
+    background: #2E332E;
+    /* Slightly lighter than body */
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid #444;
+}
+
+.calculator-card h2 {
+    color: var(--white);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #eee;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 10px 10px;
+    /* Reduced padding */
+    font-size: 0.85rem;
+    /* Slightly smaller font */
+    font-weight: 600;
+    color: #888;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.tab-button:hover {
+    color: var(--primary-color);
+}
+
+.tab-button.active {
+    color: #81C784;
+    border-bottom-color: #81C784;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Insumos Grid */
+.insumos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.insumo-card {
+    background: var(--card-bg);
+    border: 1px solid #555;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.insumo-card h4 {
+    color: var(--white);
+    margin-bottom: 10px;
+    font-size: 1rem;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 5px;
+}
+
+.form-group {
+    margin-bottom: 10px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--white);
+    margin-bottom: 3px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.result-box {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed #ccc;
+    text-align: right;
+}
+
+.result-box p {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.result-box small {
+    display: block;
+    color: #CCC;
+    font-size: 0.8rem;
+}
+
+.total-insumos-section {
+    background: var(--primary-color);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Client Section */
+.client-section {
+    border-top: 2px solid #eee;
+    padding-top: 2rem;
+}
+
+.client-section h3 {
+    text-align: center;
+    color: #81C784;
+    margin-bottom: 1rem;
+}
+
+.client-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.form-group input,
+.client-form input,
+.qty-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background-color: #333;
+    color: var(--white);
+}
+
+.form-group input:focus,
+.client-form input:focus,
+.qty-input:focus {
+    border-color: #81C784;
+    outline: none;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.action-btn {
+    padding: 12px 20px;
+    border: 1px solid #D4AF37;
+    /* Gold Border */
+    background-color: #222;
+    /* Dark Background */
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #D4AF37;
+    /* Gold Text */
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    background-color: #D4AF37;
+    /* Gold Background on Hover */
+    color: #111;
+    /* Dark Text on Hover */
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    /* Gold Glow */
+}
+
+/* Override legacy brand colors to unified theme */
+/* Unified Gold Theme for ALL Action Buttons */
+.action-btn,
+.pdf-btn,
+.whatsapp-btn,
+.email-btn,
+button[onclick*="show"],
+button[onclick*="generate"] {
+    padding: 12px 20px;
+    border: 1px solid #D4AF37;
+    background-color: #222;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #D4AF37 !important;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Ensure Icons matching the text color */
+.action-btn svg,
+.pdf-btn svg,
+.whatsapp-btn svg,
+.email-btn svg,
+button svg {
+    fill: none;
+    stroke: currentColor;
+    color: #D4AF37;
+}
+
+.action-btn:hover,
+.pdf-btn:hover,
+.whatsapp-btn:hover,
+.email-btn:hover {
+    transform: translateY(-2px);
+    background-color: #D4AF37;
+    color: #111 !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.action-btn:hover svg,
+.pdf-btn:hover svg,
+.whatsapp-btn:hover svg,
+.email-btn:hover svg {
+    color: #111;
+    fill: #111;
+}
+
+
+
+.subtitle {
+    text-align: center;
+    color: var(--white);
+    margin-bottom: 3rem;
+}
+
+/* Category & Plans */
+.package-section {
+    margin-bottom: 2rem;
+}
+
+.package-section h3,
+.input-group h3 {
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #555;
+    padding-bottom: 0.5rem;
+}
+
+.category-group {
+    margin-bottom: 1.5rem;
+}
+
+.category-title {
+    font-size: 0.9rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+}
+
+/* Plan Cards & Extra Cards */
+.plan-card,
+.extra-card {
+    cursor: pointer;
+    position: relative;
+    /* margin-bottom removal handled by grid gap */
+}
+
+.plan-card input,
+.extra-card input {
+    position: absolute;
+    opacity: 0;
+}
+
+.plan-content,
+.extra-content {
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    transition: var(--transition);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.plan-name,
+.extra-name {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--white);
+    margin-bottom: 4px;
+}
+
+.plan-price,
+.extra-price {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--white);
+}
+
+/* Selected State */
+.plan-card input:checked+.plan-content,
+.extra-card input:checked+.extra-content {
+    border-color: #81C784;
+    background-color: rgba(129, 199, 132, 0.1);
+    /* Light green tint */
+}
+
+.plan-card input:checked+.plan-content .plan-name,
+.extra-card input:checked+.extra-content .extra-name {
+    color: #81C784;
+}
+
+.plan-card:hover .plan-content,
+.extra-card:hover .extra-content {
+    border-color: #bbb;
+}
+
+/* Extras Grid */
+.extras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+}
+
+/* Input Group */
+.input-group {
+    margin-bottom: 2rem;
+}
+
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 10px;
+}
+
+/* Includes Box */
+.includes-box {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #ccc;
+}
+
+.includes-box h4 {
+    font-size: 0.9rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+}
+
+.includes-box ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.includes-box li {
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    padding-left: 20px;
+    position: relative;
+    color: #444;
+}
+
+.includes-box li::before {
+    content: "•";
+    color: var(--accent-color);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* CTA Button */
+/* CTA Button */
+.cta-button {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    margin-top: 2rem;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.cta-button:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.cta-button:hover {
+    background-color: #233624;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .calculator-card {
+        padding: 1.5rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
+
+/* --- Plan Configuration & Cart Styles --- */
+.input-group .slider-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.qty-input {
+    width: 80px;
+    padding: 10px;
+    font-size: 1.2rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+}
+
+
+
+.action-btn.primary-btn:hover {
+    background-color: var(--accent-color);
+}
+
+/* Cart Table */
+.quote-summary-section {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid #555;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.cart-table th,
+.cart-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #555;
+    color: var(--white);
+}
+
+.cart-table th {
+    background-color: rgba(0, 0, 0, 0.2);
+    font-weight: 600;
+    color: var(--white);
+    border-bottom: 1px solid #555;
+}
+
+.cart-table tfoot td {
+    border-top: 2px solid #81C784;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding-top: 15px;
+}
+
+.cart-table tfoot td:last-child {
+    text-align: right;
+    color: #81C784;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #cc0000;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+}
+
+.delete-btn:hover {
+    transform: scale(1.2);
+}
+
+.cart-item-desc small {
+    display: block;
+    color: #CCC;
+    font-size: 0.85rem;
+}
+
+/* --- Modal Styles --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Semi-transparent black */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.modal-content {
+    background: #1e1e1e;
+    color: #f0f0f0;
+    border: 1px solid #444;
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    transform: translateY(0);
+    transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    /* Nice bounce */
+}
+
+.modal-overlay.hidden .modal-content {
+    transform: translateY(-50px);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+.modal-header h3 {
+    color: #81C784;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+}
+
+.modal-body {
+    margin-bottom: 20px;
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.5;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* --- Criadero Tab Styles --- */
+.criadero-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    /* Background removed as per user request */
+    background: transparent;
+    border-radius: 8px;
+    color: white;
+}
+
+.criadero-header img.criadero-logo {
+    max-width: 300px;
+    height: auto;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.slogan {
+    font-size: 1.1rem;
+    font-style: italic;
+    opacity: 0.9;
+    font-family: 'Cinzel', serif;
+}
+
+.criadero-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.horse-form-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid #555;
+}
+
+.horse-form-card h3 {
+    text-align: center;
+    color: var(--white);
+    margin-bottom: 25px;
+    border-bottom: 2px solid #81C784;
+    display: inline-block;
+    padding-bottom: 5px;
+    left: 50%;
+    position: relative;
+    transform: translateX(-50%);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Photo Upload Styles */
+.photo-upload-group {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.photo-preview {
+    width: 150px;
+    height: 150px;
+    background-color: #333;
+    border: 2px dashed #555;
+    border-radius: 50%;
+    /* Circle profile style */
+    margin: 10px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.photo-preview:hover {
+    border-color: #81C784;
+    background-color: #444;
+}
+
+.photo-preview span {
+    color: #CCC;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.readonly-input {
+    background-color: var(--card-bg);
+    color: var(--white);
+    cursor: not-allowed;
+}
+
+/* Gallery Styles */
+.horse-gallery {
+    border-top: 2px solid #555;
+    padding-top: 30px;
+}
+
+.horse-gallery h3 {
+    text-align: center;
+    color: var(--white);
+    margin-bottom: 30px;
+    font-family: 'Cinzel', serif;
+}
+
+.horses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* Horse Card */
+.horse-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #555;
+    display: flex;
+    flex-direction: column;
+}
+
+.horse-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-image {
+    height: 250px;
+    background-color: #ddd;
+    position: relative;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--accent-color);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.card-details {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.card-details h4 {
+    color: var(--white);
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+    font-family: 'Cinzel', serif;
+}
+
+.reg-number {
+    color: #81C784;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    display: block;
+    font-weight: bold;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #555;
+    padding-bottom: 4px;
+}
+
+.detail-row span:first-child {
+    font-weight: 600;
+    color: #CCC;
+}
+
+.detail-row span:last-child {
+    color: var(--white);
+}
+
+.card-actions {
+    padding: 15px 20px;
+    background: #fcfcfc;
+    border-top: 1px solid #eee;
+    text-align: center;
+}
+
+/* Minimalist Action Buttons */
+.delete-horse-btn {
+    background: none;
+    border: none;
+    color: #888;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.delete-horse-btn:hover {
+    color: #D4AF37;
+    text-shadow: 0 0 5px rgba(212, 175, 55, 0.4);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-right: 12px;
+    padding: 5px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background: none;
+    transform: scale(1.15);
+}
+
+.icon-btn:hover svg {
+    stroke: #fff;
+    /* Light up on hover */
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.8));
+}
+
+/* Dashboard / Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.feature-card {
+    padding: 25px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    border: 1px solid #555;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    cursor: pointer;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #81C784;
+    background: #4a4d48;
+}
+
+.feature-card .icon-box {
+    margin-bottom: 15px;
+    color: #D7CCC8;
+}
+
+.feature-card h4 {
+    color: var(--white);
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+.feature-card p {
+    color: #E0E0E0;
+    font-size: 0.9em;
+    line-height: 1.5;
+    flex-grow: 1;
+    /* Ensure alignment */
+}
+
+/* Elegant Icon Styling */
+.elegant-icon {
+    color: #D4AF37;
+    /* Gold */
+    margin-right: 8px;
+    font-size: 1.1em;
+    filter: drop-shadow(0px 0px 3px rgba(212, 175, 55, 0.3));
+    /* Subtle glow */
+}
+
+/* Brand Hero (Home Image) */
+.brand-hero {
+    position: relative;
+    height: 350px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    /* Contains the blurred pseudo-element */
+}
+
+/* Background Image with Blur */
+.brand-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('images/hero_bg.png') center/cover no-repeat;
+    filter: blur(4px);
+    /* The requested blur */
+    transform: scale(1.05);
+    /* Avoid white edges from blur */
+    z-index: 1;
+}
+
+/* Overlay for text contrast */
+.brand-hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6));
+    z-index: 2;
+}
+
+/* Content on top */
+.brand-hero-content {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.brand-hero-content h2 {
+    font-size: 3em;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    margin-bottom: 10px;
+    font-family: 'Cinzel', serif;
+}
+
+.brand-hero-content p {
+    font-size: 1.2em;
+    letter-spacing: 3px;
+    padding: 10px 20px;
+    border: none !important;
+    /* Explicitly ensure no border */
+}
