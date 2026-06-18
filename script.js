@@ -40,37 +40,63 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalPriceDisplay = document.getElementById('total-price');
     const featuresList = document.getElementById('features-list');
 
-    // Data: Packages & Features
-    const PACKAGES = {
-        'pesebrera_basic': { price: 1100000, features: ['Heno a voluntad', 'Concentrado dosificado', 'Sal mineralizada', 'Agua potable', 'Acicalamiento diario', 'Limpieza pesebrera', 'Cama viruta', 'Libertad'] },
-        'pesebrera_premium': { price: 1570000, features: ['Todo lo del Básico P', 'Entrenamiento', 'Herrada'] },
-        'pesebrera_doma': { price: 1385000, features: ['Todo lo del Básico P', 'Doma'] },
-        'libertad_basic': { price: 530000, features: ['Buen potrero', 'Agua', 'Sal mineralizada', '1kg concentrado'] },
-        'libertad_premium': { price: 575000, features: ['Todo lo del Básico L', 'Pasto potrero', 'Aplomada'] }
+    // --- APP SERVICE MANAGER ---
+    const DEFAULT_CONFIG = {
+        packages: {
+            'pesebrera_basic': { name: 'BASICO P', price: 1100000, type: 'pesebrera', features: ['Heno a voluntad', 'Concentrado dosificado', 'Sal mineralizada', 'Agua potable', 'Acicalamiento diario', 'Limpieza pesebrera', 'Cama viruta', 'Libertad'] },
+            'pesebrera_premium': { name: 'PREMIUM P', price: 1570000, type: 'pesebrera', features: ['Heno a voluntad', 'Concentrado dosificado', 'Sal mineralizada', 'Agua potable', 'Acicalamiento diario', 'Limpieza pesebrera', 'Cama viruta', 'Libertad', 'Entrenamiento', 'Herrada'] },
+            'pesebrera_doma': { name: 'PREMIUM DOMA', price: 1385000, type: 'pesebrera', features: ['Heno a voluntad', 'Concentrado dosificado', 'Sal mineralizada', 'Agua potable', 'Acicalamiento diario', 'Limpieza pesebrera', 'Cama viruta', 'Libertad', 'Doma', '(No incluye herrada, ni aplomada)'] },
+            'libertad_basic': { name: 'BASICO L', price: 530000, type: 'libertad', features: ['Buen potrero', 'Agua', 'Sal mineralizada', '1kg concentrado'] },
+            'libertad_premium': { name: 'PREMIUM L', price: 575000, type: 'libertad', features: ['Buen potrero', 'Agua', 'Sal mineralizada', '1kg concentrado', 'Pasto potrero', 'Aplomada'] }
+        },
+        extras: {
+            'entrenamiento': { name: 'Entrenamiento', price: 350000 },
+            'herrada': { name: 'Herrada', price: 150000 },
+            'plomada': { name: 'Plomada', price: 80000 },
+            'doma': { name: 'Doma', price: 285000 }
+        }
     };
 
-    const EXTRAS = {
-        'entrenamiento': 350000,
-        'herrada': 150000,
-        'plomada': 80000,
-        'doma': 285000
+    window.APP_SERVICE_MANAGER = {
+        config: null,
+        init() {
+            const stored = localStorage.getItem('app_services_config');
+            if (stored) {
+                try {
+                    this.config = JSON.parse(stored);
+                } catch (e) {
+                    this.config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+                }
+            } else {
+                this.config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+                this.save();
+            }
+            this.syncGlobals();
+        },
+        save() {
+            localStorage.setItem('app_services_config', JSON.stringify(this.config));
+            this.syncGlobals();
+        },
+        syncGlobals() {
+            window.PACKAGES = this.config.packages;
+            window.EXTRAS = {};
+            for (let k in this.config.extras) {
+                window.EXTRAS[k] = this.config.extras[k].price;
+            }
+
+            window.SERVICE_PRICES = {};
+            for (let k in this.config.packages) {
+                window.SERVICE_PRICES[k] = this.config.packages[k].price;
+            }
+
+            window.EXTRAS_COSTS = {};
+            for (let k in this.config.extras) {
+                window.EXTRAS_COSTS[k] = this.config.extras[k].price;
+            }
+        }
     };
 
-    // GLOBAL PRICING CONSTANTS FOR INVOICING
-    window.SERVICE_PRICES = {
-        'pesebrera_basic': 1100000,
-        'pesebrera_premium': 1570000,
-        'pesebrera_doma': 1385000,
-        'libertad_basic': 530000,
-        'libertad_premium': 575000
-    };
-
-    window.EXTRAS_COSTS = {
-        'entrenamiento': 350000,
-        'herrada': 150000,
-        'plomada': 80000,
-        'doma': 285000
-    };
+    APP_SERVICE_MANAGER.init();
 
     window.calculateClientTotal = (client) => {
         if (!client.horses || client.horses.length === 0) return 0;
@@ -110,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return totalExtras;
     }
 
-    function updateCalculator() {
+    window.updateCalculator = function updateCalculator() {
         if (!slider) return;
         const count = parseInt(slider.value);
         const planKey = getSelectedPlan();
@@ -505,7 +531,7 @@ document.addEventListener('DOMContentLoaded', () => {
             balanceEl.textContent = fmt.format(netBalance);
             // Color coding for balance
             if (netBalance >= 0) {
-                balanceEl.style.color = '#81C784'; // Green
+                balanceEl.style.color = '#D4AF37'; // Gold
             } else {
                 balanceEl.style.color = '#ef5350'; // Red
             }
@@ -1337,7 +1363,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="detail-row"><small>Sexo:</small> ${h.sex || '-'}</div>
                     
                     <div class="detail-row" style="margin-top: 5px; border-top: 1px dashed #444; padding-top: 5px;">
-                        <small>Servicio:</small> <span style="color:#81C784; font-weight:bold;">${h.serviceType ? h.serviceType : 'Ninguno'}</span>
+                        <small>Servicio:</small> <span style="color:#D4AF37; font-weight:bold;">${h.serviceType ? h.serviceType : 'Ninguno'}</span>
                     </div>
                     ${h.serviceStart ? `<div class="detail-row"><small>Inicio:</small> ${h.serviceStart}</div>` : ''}
                     
@@ -2004,8 +2030,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- DIAGNOSTIC & AUTO-RECOVERY ---
     const currentH = localStorage.getItem('my_horses');
     const legacyH = localStorage.getItem('horses');
+    const isCurrentDemo = currentH && currentH.includes('Pegaso (Demo)');
 
-    if ((!currentH || currentH === '[]') && legacyH && legacyH.length > 5) {
+    if ((!currentH || currentH === '[]' || isCurrentDemo) && legacyH && legacyH.length > 5) {
         console.warn("Data Loss Detected? Attempting recovery from legacy 'horses' key.");
         // Auto-restore or ask? Auto is safer for "My data is gone!" panic.
         // But let's ask to be polite, or show a toast.

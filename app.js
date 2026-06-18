@@ -44,18 +44,66 @@ document.addEventListener('keydown', (e) => {
         }
     }
 });
+
+// --- IMAGE COMPRESSION UTILITY ---
+window.resizeImage = function (file, maxSize, callback) {
+    if (!file || !file.type.match(/image.*/)) {
+        return callback(null);
+    }
+
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+                if (width > maxSize) {
+                    height *= maxSize / width;
+                    width = maxSize;
+                }
+            } else {
+                if (height > maxSize) {
+                    width *= maxSize / height;
+                    height = maxSize;
+                }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            // Output as JPEG with 0.7 quality to save massive space
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+            callback(dataUrl);
+        };
+        img.src = e.target.result;
+    };
+    reader.onerror = function () {
+        console.error("Error al leer la imagen para compresión.");
+        callback(null);
+    };
+    reader.readAsDataURL(file);
+};
 // --- PREVIEW FUNCTION (GLOBAL) ---
 window.previewClientHorsePhoto = function (input) {
     if (input.files && input.files[0]) {
         const file = input.files[0];
-        const reader = new FileReader();
 
-        reader.onload = function (e) {
+        window.resizeImage(file, 800, function (dataUrl) {
+            if (!dataUrl) {
+                alert("Error al procesar y comprimir la imagen.");
+                return;
+            }
+
             const img = document.getElementById('ch-preview-img');
             const placeholder = document.getElementById('ch-preview-placeholder');
 
             if (img && placeholder) {
-                img.src = e.target.result;
+                img.src = dataUrl;
 
                 // Remove 'hidden' class and force display
                 img.classList.remove('hidden');
@@ -66,13 +114,7 @@ window.previewClientHorsePhoto = function (input) {
             } else {
                 console.error("Error: Preview elements not found.");
             }
-        };
-
-        reader.onerror = function () {
-            alert("Error al leer el archivo.");
-        };
-
-        reader.readAsDataURL(file);
+        });
     }
 };
 
@@ -86,37 +128,66 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalPriceDisplay = document.getElementById('total-price');
     const featuresList = document.getElementById('features-list');
 
-    // Data: Packages & Features
-    const PACKAGES = {
-        'pesebrera_basic': { price: 1100000, features: ['Heno a voluntad', 'Concentrado dosificado', 'Sal mineralizada', 'Agua potable', 'Acicalamiento diario', 'Limpieza pesebrera', 'Cama viruta', 'Libertad'] },
-        'pesebrera_premium': { price: 1570000, features: ['Todo lo del Básico P', 'Entrenamiento', 'Herrada'] },
-        'pesebrera_doma': { price: 1385000, features: ['Todo lo del Básico P', 'Doma'] },
-        'libertad_basic': { price: 530000, features: ['Buen potrero', 'Agua', 'Sal mineralizada', '1kg concentrado'] },
-        'libertad_premium': { price: 575000, features: ['Todo lo del Básico L', 'Pasto potrero', 'Aplomada'] }
+    // --- APP SERVICE MANAGER ---
+    const DEFAULT_CONFIG = {
+        packages: {
+            'pesebrera_basic': { name: 'BASICO P', price: 1100000, type: 'pesebrera', features: ['Heno a voluntad', 'Concentrado dosificado', 'Sal mineralizada', 'Agua potable', 'Acicalamiento diario', 'Limpieza pesebrera', 'Cama viruta', 'Libertad'] },
+            'pesebrera_premium': { name: 'PREMIUM P', price: 1570000, type: 'pesebrera', features: ['Heno a voluntad', 'Concentrado dosificado', 'Sal mineralizada', 'Agua potable', 'Acicalamiento diario', 'Limpieza pesebrera', 'Cama viruta', 'Libertad', 'Entrenamiento', 'Herrada'] },
+            'pesebrera_doma': { name: 'PREMIUM DOMA', price: 1385000, type: 'pesebrera', features: ['Heno a voluntad', 'Concentrado dosificado', 'Sal mineralizada', 'Agua potable', 'Acicalamiento diario', 'Limpieza pesebrera', 'Cama viruta', 'Libertad', 'Doma', '(No incluye herrada, ni aplomada)'] },
+            'libertad_basic': { name: 'BASICO L', price: 530000, type: 'libertad', features: ['Buen potrero', 'Agua', 'Sal mineralizada', '1kg concentrado'] },
+            'libertad_premium': { name: 'PREMIUM L', price: 575000, type: 'libertad', features: ['Buen potrero', 'Agua', 'Sal mineralizada', '1kg concentrado', 'Pasto potrero', 'Aplomada'] }
+        },
+        extras: {
+            'entrenamiento': { name: 'Entrenamiento', price: 350000 },
+            'herrada': { name: 'Herrada', price: 150000 },
+            'plomada': { name: 'Plomada', price: 80000 },
+            'doma': { name: 'Doma', price: 285000 }
+        }
     };
 
-    const EXTRAS = {
-        'entrenamiento': 350000,
-        'herrada': 150000,
-        'plomada': 80000,
-        'doma': 285000
+    window.APP_SERVICE_MANAGER = {
+        config: null,
+        init() {
+            const stored = localStorage.getItem('app_services_config');
+            if (stored) {
+                try {
+                    this.config = JSON.parse(stored);
+                } catch (e) {
+                    this.config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+                }
+            } else {
+                this.config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+                this.save();
+            }
+            this.syncGlobals();
+        },
+        save() {
+            localStorage.setItem('app_services_config', JSON.stringify(this.config));
+            this.syncGlobals();
+        },
+        syncGlobals() {
+            window.PACKAGES = this.config.packages;
+            window.EXTRAS = {};
+            for (let k in this.config.extras) {
+                window.EXTRAS[k] = this.config.extras[k].price;
+            }
+
+            window.SERVICE_PRICES = {};
+            for (let k in this.config.packages) {
+                window.SERVICE_PRICES[k] = this.config.packages[k].price;
+            }
+
+            window.EXTRAS_COSTS = {};
+            for (let k in this.config.extras) {
+                window.EXTRAS_COSTS[k] = this.config.extras[k].price;
+            }
+
+            // Re-render Quote View if functions exist
+            if (window.renderPlansAndExtras) window.renderPlansAndExtras();
+        }
     };
 
-    // GLOBAL PRICING CONSTANTS FOR INVOICING
-    window.SERVICE_PRICES = {
-        'pesebrera_basic': 1100000,
-        'pesebrera_premium': 1570000,
-        'pesebrera_doma': 1385000,
-        'libertad_basic': 530000,
-        'libertad_premium': 575000
-    };
-
-    window.EXTRAS_COSTS = {
-        'entrenamiento': 350000,
-        'herrada': 150000,
-        'plomada': 80000,
-        'doma': 285000
-    };
+    APP_SERVICE_MANAGER.init();
 
     window.calculateClientTotal = (client) => {
         if (!client.horses || client.horses.length === 0) return 0;
@@ -156,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return totalExtras;
     }
 
-    function updateCalculator() {
+    window.updateCalculator = function updateCalculator() {
         if (!slider) return;
         const count = parseInt(slider.value);
         const planKey = getSelectedPlan();
@@ -562,7 +633,7 @@ document.addEventListener('DOMContentLoaded', () => {
             balanceEl.textContent = fmt.format(netBalance);
             // Color coding for balance
             if (netBalance >= 0) {
-                balanceEl.style.color = '#81C784'; // Green
+                balanceEl.style.color = '#D4AF37'; // Gold
             } else {
                 balanceEl.style.color = '#ef5350'; // Red
             }
@@ -639,13 +710,13 @@ document.addEventListener('DOMContentLoaded', () => {
         horsePhotoInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (file) {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    previewImg.src = e.target.result;
-                    previewImg.classList.remove('hidden');
-                    if (previewText) previewText.classList.add('hidden');
-                }
-                reader.readAsDataURL(file);
+                window.resizeImage(file, 800, function (dataUrl) {
+                    if (dataUrl) {
+                        previewImg.src = dataUrl;
+                        previewImg.classList.remove('hidden');
+                        if (previewText) previewText.classList.add('hidden');
+                    }
+                });
             }
         });
     }
@@ -709,8 +780,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="detail-row"><span>Sexo:</span> <span>${horse.sex}</span></div>
                     <div class="detail-row"><span>Ubicación:</span> <span>${horse.location}</span></div>
                 </div>
-                <div class="card-actions">
-                    <button class="delete-horse-btn" onclick="deleteHorse(${horse.id})">Eliminar</button>
+                <div class="card-actions" style="display: flex; gap: 10px;">
+                    <button class="action-btn" onclick="openZootecnicModal(${horse.id})" style="flex: 1; background: #4fc3f7; color: #111; font-weight: bold; border-radius: 4px; padding: 8px;"><i class="fa-solid fa-stethoscope"></i> C. Zootécnico</button>
+                    <button class="delete-horse-btn" onclick="deleteHorse(${horse.id})" style="flex: 1;">Eliminar</button>
                 </div>`;
             horsesGrid.appendChild(card);
         });
@@ -747,12 +819,101 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- ZOOTECNIC CONTROL LOGIC ---
+    window.openZootecnicModal = function (id) {
+        const horses = JSON.parse(localStorage.getItem('my_horses') || '[]');
+        const horse = horses.find(h => h.id == id);
+        if (!horse) {
+            console.error("Caballo no encontrado con ID:", id);
+            return;
+        }
+
+        // Set Header
+        document.getElementById('z-horse-name-display').textContent = `Control Zootécnico de: ${horse.name}`;
+        document.getElementById('z-horse-id').value = id;
+
+        // Populate fields if they exist
+        const z = horse.zootecnic || {};
+        document.getElementById('z-fecha-nac').value = z.fecha_nac || '';
+        document.getElementById('z-hora-nac').value = z.hora_nac || '';
+        document.getElementById('z-fc').value = z.fc || '';
+        document.getElementById('z-fr').value = z.fr || '';
+        document.getElementById('z-temp').value = z.temp || '';
+        document.getElementById('z-peso').value = z.peso || '';
+        document.getElementById('z-alzada').value = z.alzada || '';
+        document.getElementById('z-ombligo').value = z.ombligo || '';
+        document.getElementById('z-placenta').value = z.placenta || '';
+        document.getElementById('z-peso-placenta').value = z.peso_placenta || '';
+        document.getElementById('z-info-extra').value = z.info_extra || '';
+
+        // Show Modal
+        const modal = document.getElementById('zootecnico-modal');
+        if (modal) {
+            modal.style.display = 'flex';
+            modal.style.visibility = 'visible';
+            modal.style.opacity = '1';
+            modal.style.pointerEvents = 'auto';
+            modal.classList.remove('hidden');
+        }
+    };
+
+    window.closeZootecnicModal = function () {
+        const modal = document.getElementById('zootecnico-modal');
+        if (modal) {
+            modal.style.display = 'none';
+            modal.style.visibility = '';
+            modal.style.opacity = '';
+            modal.style.pointerEvents = '';
+            modal.classList.add('hidden');
+        }
+    };
+
+    window.saveZootecnicData = function () {
+        const id = parseInt(document.getElementById('z-horse-id').value);
+        if (!id) return;
+
+        let horses = JSON.parse(localStorage.getItem('my_horses') || '[]');
+        const index = horses.findIndex(h => h.id == id);
+        if (index === -1) return;
+
+        // Harvest data
+        const zData = {
+            fecha_nac: document.getElementById('z-fecha-nac').value,
+            hora_nac: document.getElementById('z-hora-nac').value,
+            fc: document.getElementById('z-fc').value,
+            fr: document.getElementById('z-fr').value,
+            temp: document.getElementById('z-temp').value,
+            peso: document.getElementById('z-peso').value,
+            alzada: document.getElementById('z-alzada').value,
+            ombligo: document.getElementById('z-ombligo').value,
+            placenta: document.getElementById('z-placenta').value,
+            peso_placenta: document.getElementById('z-peso-placenta').value,
+            info_extra: document.getElementById('z-info-extra').value,
+        };
+
+        horses[index].zootecnic = zData;
+        localStorage.setItem('my_horses', JSON.stringify(horses));
+
+        if (typeof window.renderHorsesInline === 'function') {
+            window.renderHorsesInline();
+        } else {
+            renderHorses();
+        }
+
+        closeZootecnicModal();
+        showModal('¡Información Zootécnica Guardada!');
+    };
+
     window.deleteHorse = function (id) {
         if (confirm('¿Está seguro de eliminar este ejemplar?')) {
-            let horses = getHorses();
-            horses = horses.filter(h => h.id !== id);
-            saveHorses(horses);
-            renderHorses();
+            let horses = JSON.parse(localStorage.getItem('my_horses') || '[]');
+            horses = horses.filter(h => h.id != id);
+            localStorage.setItem('my_horses', JSON.stringify(horses));
+            if (typeof window.renderHorsesInline === 'function') {
+                window.renderHorsesInline();
+            } else {
+                renderHorses();
+            }
         }
     };
 
@@ -1413,7 +1574,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="detail-row"><small>Sexo:</small> ${h.sex || '-'}</div>
                     
                     <div class="detail-row" style="margin-top: 5px; border-top: 1px dashed #444; padding-top: 5px;">
-                        <small>Servicio:</small> <span style="color:#81C784; font-weight:bold;">${h.serviceType ? h.serviceType : 'Ninguno'}</span>
+                        <small>Servicio:</small> <span style="color:#D4AF37; font-weight:bold;">${h.serviceType ? h.serviceType : 'Ninguno'}</span>
                     </div>
                     ${h.serviceStart ? `<div class="detail-row"><small>Inicio:</small> ${h.serviceStart}</div>` : ''}
                     
@@ -1598,6 +1759,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     document.getElementById('ch-color').value = '';
                     document.getElementById('ch-age').value = '';
                     document.getElementById('ch-birth').value = '';
+                    document.getElementById('ch-paso').value = '';
                     document.getElementById('ch-service').value = '';
                     document.getElementById('ch-service-start').value = '';
                     document.querySelectorAll('input[name="ch_extra"]').forEach(cb => cb.checked = false);
@@ -2088,8 +2250,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- DIAGNOSTIC & AUTO-RECOVERY ---
     const currentH = localStorage.getItem('my_horses');
     const legacyH = localStorage.getItem('horses');
+    const isCurrentDemo = currentH && currentH.includes('Pegaso (Demo)');
 
-    if ((!currentH || currentH === '[]') && legacyH && legacyH.length > 5) {
+    if ((!currentH || currentH === '[]' || isCurrentDemo) && legacyH && legacyH.length > 5) {
         console.warn("Data Loss Detected? Attempting recovery from legacy 'horses' key.");
         // Auto-restore or ask? Auto is safer for "My data is gone!" panic.
         // But let's ask to be polite, or show a toast.
